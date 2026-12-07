@@ -1,0 +1,33 @@
+{
+  "title": "Supprimer ton compte",
+  "lead": "Tu peux supprimer ton compte Sweyl à tout moment, depuis l'application ou en nous écrivant. La suppression est immédiate et définitive.",
+  "inAppTitle": "Depuis l'application",
+  "steps": {
+    "open": "Ouvre Sweyl et connecte-toi.",
+    "settings": "Va dans les Réglages.",
+    "delete": "Appuie sur « Supprimer mon compte ».",
+    "confirm": "Lis ce qui disparaît, puis confirme avec ton mot de passe."
+  },
+  "president": "Si tu es le président d'un club, l'application te demande d'abord de transmettre le club à un autre administrateur ou à un coach. S'il n'y a personne, tu peux clôturer le club depuis le même écran.",
+  "byEmailTitle": "Sans l'application",
+  "byEmail": "Écris-nous depuis l'adresse de ton compte en demandant sa suppression. On la fait dans un délai d'un mois au plus, et on te confirme par mail.",
+  "deletedTitle": "Ce qui est supprimé",
+  "deleted": {
+    "account": "Ton compte et ton accès à l'application",
+    "email": "Ton adresse mail",
+    "photo": "Ta photo, ta date de naissance et tes mensurations",
+    "notifications": "Les réglages de tes notifications",
+    "push": "Les appareils enregistrés pour les notifications",
+    "attachments": "Les pièces jointes de tes suivis (certificats, bulletins)",
+    "own": "Ce que tu as créé toi-même : tes exercices perso, tes clips et tes montages, avec leurs fichiers"
+  },
+  "keptTitle": "Ce que ton club conserve",
+  "keptLead": "Ton club t'a inscrit pour suivre son équipe. Ces informations sont les siennes, elles restent sur les feuilles de match de tes coéquipiers :",
+  "kept": {
+    "name": "Ton prénom et ton nom, tels que le club les a saisis",
+    "stats": "Tes statistiques de match",
+    "attendance": "Tes présences aux entraînements",
+    "coach": "Les bilans et commentaires écrits par tes coachs"
+  },
+  "return": "Si tu reviens un jour, ton club peut t'inviter à nouveau avec ton adresse : tu retrouveras ton historique."
+}
