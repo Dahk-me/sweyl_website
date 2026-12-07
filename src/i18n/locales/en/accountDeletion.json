@@ -1,0 +1,33 @@
+{
+  "title": "Delete your account",
+  "lead": "You can delete your Sweyl account at any time, from the app or by writing to us. Deletion is immediate and permanent.",
+  "inAppTitle": "From the app",
+  "steps": {
+    "open": "Open Sweyl and sign in.",
+    "settings": "Go to Settings.",
+    "delete": "Tap “Delete my account”.",
+    "confirm": "Read what will be removed, then confirm with your password."
+  },
+  "president": "If you are a club's president, the app first asks you to hand the club over to another administrator or to a coach. If there is no one, you can close the club from the same screen.",
+  "byEmailTitle": "Without the app",
+  "byEmail": "Write to us from your account's email address and ask for its deletion. We do it within one month at most, and confirm by email.",
+  "deletedTitle": "What is deleted",
+  "deleted": {
+    "account": "Your account and your access to the app",
+    "email": "Your email address",
+    "photo": "Your photo, date of birth and body measurements",
+    "notifications": "Your notification settings",
+    "push": "The devices registered for notifications",
+    "attachments": "The attachments of your follow-ups (certificates, school reports)",
+    "own": "What you created yourself: your personal drills, clips and montages, with their files"
+  },
+  "keptTitle": "What your club keeps",
+  "keptLead": "Your club registered you to follow its team. This information belongs to the club and stays on your teammates' game sheets:",
+  "kept": {
+    "name": "Your first and last name, as the club entered them",
+    "stats": "Your game statistics",
+    "attendance": "Your practice attendance",
+    "coach": "The reviews and comments written by your coaches"
+  },
+  "return": "If you come back one day, your club can invite you again with your email address: you will find your history."
+}

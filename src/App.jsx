@@ -6,6 +6,8 @@ import HomePage from './home/HomePage'
 import LegalPage from './pages/LegalPage'
 import { LEGAL_DOCUMENTS } from './legal/documents'
 import NotFound from './pages/NotFound'
+import AccountDeletion from './pages/AccountDeletion'
+import { ACCOUNT_DELETION_ROUTE } from './lib/routes'
 
 export default function App() {
   return (
@@ -16,6 +18,7 @@ export default function App() {
           {Object.values(LEGAL_DOCUMENTS).map(document => (
             <Route key={document.id} path={document.route} element={<LegalPage document={document} />} />
           ))}
+          <Route path={ACCOUNT_DELETION_ROUTE} element={<AccountDeletion />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
