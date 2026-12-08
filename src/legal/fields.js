@@ -27,5 +27,5 @@ export const LEGAL_FIELDS = {
 
   // Versions des documents
   legalNoticeDate: '22/11/2026',
-  privacyEffectiveDate: '21/11/2026',
+  privacyEffectiveDate: '08/12/2026',
 }

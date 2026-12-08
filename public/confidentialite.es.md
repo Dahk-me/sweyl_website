@@ -18,11 +18,11 @@ Los datos son tratados por **{{publisherName}}**, {{publisherLegalForm}}, {{publ
 
 - **Cuenta e identidad**: apellidos, nombre, dirección de correo electrónico, fecha de nacimiento, foto, y los clubes, equipos y funciones de la cuenta. La contraseña se confía a nuestro proveedor de autenticación: ni el editor ni el club pueden leerla. Un club puede inscribir a un miembro que aún no ha creado su cuenta.
 - **Actividad deportiva**: partidos, estadísticas, entrenamientos, asistencias, medidas físicas y las valoraciones escritas o de voz de los entrenadores.
-- **Seguimientos del jugador**: un club puede llevar seguimientos de sus jugadores, que pueden contener **datos de salud** o escolares. Los lee el cuerpo técnico del jugador; el jugador ve los suyos. Su contenido se introduce bajo la exclusiva responsabilidad del club.
+- **Seguimientos del jugador**: un club puede llevar seguimientos de sus jugadores, que pueden contener **datos de salud** o escolares. Los lee el cuerpo técnico del jugador; el jugador ve los suyos. Su contenido se introduce bajo la exclusiva responsabilidad del club. El cuerpo técnico puede añadir un comentario privado que el jugador no ve en la aplicación; el jugador puede obtenerlo ejerciendo su derecho de acceso (sección 7).
 - **Contenidos subidos**: vídeos, grabaciones de voz, fotos y documentos, accesibles solo para los miembros autorizados.
 - **Personas ajenas a Sweyl**: el cuerpo técnico de un club puede tomar notas sobre jugadores rivales, visibles solo para él y bajo su responsabilidad. También reutilizamos los datos de contacto públicos de los clubes publicados por las federaciones deportivas, como la Federación Francesa de Baloncesto.
 - **Suscripciones**: la oferta contratada y sus fechas. Una compra en la aplicación se paga a Apple o a Google: nunca recibimos los datos de su tarjeta.
-- **Datos técnicos**: informes de error que sirven para corregir la aplicación, y elementos conservados en su dispositivo para su funcionamiento (sesión, preferencias).
+- **Datos técnicos**: informes de error que sirven para corregir la aplicación, sin sus credenciales de acceso ni el contenido de lo que introduce, y elementos conservados en su dispositivo para su funcionamiento (sesión, preferencias).
 
 No recogemos ni ubicación, ni contactos, ni identificador publicitario. El micrófono solo sirve para grabar un comentario de voz.
 
@@ -37,7 +37,7 @@ Ningún dato se vende ni se alquila. Sweyl puede asociarse con plataformas depor
 ## 4. Los menores
 
 - Cuando un club inscribe a un jugador menor, se compromete a contar con el consentimiento de sus representantes legales.
-- Por debajo de 15 años, se requiere el consentimiento de un representante legal para que el jugador utilice su propia cuenta. Un padre o una madre también puede llevar en su dirección el perfil de sus hijos.
+- Por debajo de 15 años, se requiere el consentimiento de un representante legal para que el jugador utilice su propia cuenta. La fecha de nacimiento se solicita al activar la cuenta; para un jugador menor de 15 años, el usuario declara ser su representante legal o indica quién dio su consentimiento, y conservamos constancia de ese consentimiento (quién, cuándo y la versión del texto aceptado). Un padre o una madre también puede llevar en su dirección el perfil de sus hijos.
 - Los representantes legales pueden ejercer los derechos de la sección 7 en nombre del menor.
 - Los datos de un jugador solo son visibles para los miembros autorizados de sus clubes. No existe perfil público.
 
@@ -62,7 +62,7 @@ Algunos proveedores están situados fuera de la Unión Europea. Estas transferen
 
 Dispone de un derecho de acceso, rectificación, supresión, limitación, portabilidad y oposición sobre sus datos. Para ejercerlos, escriba a {{privacyContact}}: recibirá una respuesta en el plazo de un mes.
 
-**Supresión de la cuenta.** Se realiza desde los ajustes de la aplicación. Borra la cuenta y lo que el propio usuario haya creado; el nombre, los apellidos y el historial deportivo que lleva el club permanecen en el club. No cancela una suscripción contratada con Apple o Google, que se cancela en los ajustes de esa cuenta.
+**Supresión de la cuenta.** Se realiza desde los ajustes de la aplicación. También puede solicitarse por correo, desde la dirección de la cuenta (ver www.sweyl.com/suppression-compte). Borra la cuenta, lo que el propio usuario haya creado y los archivos adjuntos de los seguimientos que le conciernen; el nombre, los apellidos y el historial deportivo que lleva el club permanecen en el club. No cancela una suscripción contratada con Apple o Google, que se cancela en los ajustes de esa cuenta.
 
 **Reclamación.** Puede dirigirse a la autoridad francesa de protección de datos (CNIL), en www.cnil.fr.
 
