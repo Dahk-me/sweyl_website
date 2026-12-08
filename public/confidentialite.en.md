@@ -18,11 +18,11 @@ Data is processed by **{{publisherName}}**, {{publisherLegalForm}}, {{publisherA
 
 - **Account and identity**: last name, first name, email address, date of birth, photo, and the account's clubs, teams and roles. The password is entrusted to our authentication provider: neither the publisher nor the club can read it. A club can register a member who has not yet created their account.
 - **Sporting activity**: games, statistics, practices, attendance, physical measurements, and the coaches' written or voice assessments.
-- **Player follow-ups**: a club can keep follow-ups on its players, which may contain **health** or school data. They are read by the player's staff; the player sees their own. Their content is entered under the club's sole responsibility.
+- **Player follow-ups**: a club can keep follow-ups on its players, which may contain **health** or school data. They are read by the player's staff; the player sees their own. Their content is entered under the club's sole responsibility. Staff can add a private comment that the player does not see in the application; the player can obtain it by exercising their right of access (section 7).
 - **Uploaded content**: videos, voice recordings, photos and documents, accessible only to authorised members.
 - **People outside Sweyl**: a club's staff can take notes on opposing players, visible to that staff only and under its responsibility. We also reuse the public contact details of clubs published by sports federations, such as the French Basketball Federation.
 - **Subscriptions**: the plan subscribed and its dates. An in-app purchase is paid to Apple or Google: we never receive your card details.
-- **Technical data**: error reports used to fix the application, and items kept on your device for it to work (session, preferences).
+- **Technical data**: error reports used to fix the application, stripped of your login credentials and of the content you enter, and items kept on your device for it to work (session, preferences).
 
 We collect no location, no contacts and no advertising identifier. The microphone is used only to record a voice comment.
 
@@ -37,7 +37,7 @@ No data is sold or rented. Sweyl may partner with sports platforms, for example 
 ## 4. Minors
 
 - When a club registers a minor player, it undertakes to have the consent of their legal guardians.
-- Under 15, a legal guardian's consent is required for the player to use their own account. A parent can also hold their children's profiles on their own address.
+- Under 15, a legal guardian's consent is required for the player to use their own account. The date of birth is requested when the account is activated; for a player under 15, the user declares that they are the legal guardian or names the person who gave consent, and we keep a record of that consent (who, when, and the version of the text accepted). A parent can also hold their children's profiles on their own address.
 - Legal guardians can exercise the rights in section 7 on the minor's behalf.
 - A player's data is visible only to authorised members of their clubs. There is no public profile.
 
@@ -62,7 +62,7 @@ Some providers are located outside the European Union. These transfers are cover
 
 You have a right of access, rectification, erasure, restriction, portability and objection regarding your data. To exercise them, write to {{privacyContact}}: you will receive an answer within one month.
 
-**Account deletion.** It is done from the application's settings. It erases the account and what the user created themselves; the first name, last name and sporting history kept by the club remain in the club. It does not cancel a subscription taken out with Apple or Google, which is cancelled in that account's settings.
+**Account deletion.** It is done from the application's settings. It can also be requested by email, from the account's address (see www.sweyl.com/suppression-compte). It erases the account, what the user created themselves and the follow-up attachments concerning them; the first name, last name and sporting history kept by the club remain in the club. It does not cancel a subscription taken out with Apple or Google, which is cancelled in that account's settings.
 
 **Complaint.** You can contact the French data protection authority (CNIL), at www.cnil.fr.
 

@@ -13,12 +13,12 @@
  */
 export const LEGAL_FIELDS = {
   // Éditeur et responsable du traitement
-  publisherName: "Ismail JABBOUR",
+  publisherName: "Ismail J",
   publisherLegalForm: 'entrepreneur individuel (micro-entreprise)',
   publisherAddress: "rue de l'Abreuvoir, 51100 Reims",
   publisherRegistration: '899 457 899 RCS Reims',
   publisherVat: 'TVA non applicable, article 293 B du CGI',
-  publicationDirector: "Ismail JABBOUR",
+  publicationDirector: "Ismail J",
 
   // Contacts
   contactEmail: 'contact@sweyl.com',
@@ -27,5 +27,5 @@ export const LEGAL_FIELDS = {
 
   // Versions des documents
   legalNoticeDate: '22/11/2026',
-  privacyEffectiveDate: '21/11/2026',
+  privacyEffectiveDate: '08/12/2026',
 }
