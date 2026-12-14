@@ -22,6 +22,7 @@ Data is processed by **{{publisherName}}**, {{publisherLegalForm}}, {{publisherA
 - **Uploaded content**: videos, voice recordings, photos and documents, accessible only to authorised members.
 - **People outside Sweyl**: a club's staff can take notes on opposing players, visible to that staff only and under its responsibility. We also reuse the public contact details of clubs published by sports federations, such as the French Basketball Federation.
 - **Subscriptions**: the plan subscribed and its dates. An in-app purchase is paid to Apple or Google: we never receive your card details.
+- **Usage measurement**: screens viewed, features used and session recordings in which text and input fields are masked, linked to a technical account identifier, never to the name, email address or content entered. On pages available without signing in (home, sign-in, calendar shared by a club), it is not linked to any account. The IP address is not kept.
 - **Technical data**: error reports used to fix the application, stripped of your login credentials and of the content you enter, and items kept on your device for it to work (session, preferences).
 
 We collect no location, no contacts and no advertising identifier. The microphone is used only to record a voice comment.
@@ -30,6 +31,7 @@ We collect no location, no contacts and no advertising identifier. The microphon
 
 - **Providing the service** and managing subscriptions: performance of the contract between the user, or their club, and the publisher.
 - **Ensuring security** and fixing errors: the publisher's legitimate interest.
+- **Improving the application** through usage measurement: your consent, given when accepting the terms of use and changeable at any time in the application settings; refusing it does not limit any feature. For a minor's account, this choice belongs to their legal guardians. On pages available without signing in, the measurement is linked to no one and relies on the publisher's legitimate interest.
 - **Meeting our legal obligations**, in particular accounting ones.
 
 No data is sold or rented. Sweyl may partner with sports platforms, for example for scouting events: your data is shared with them only with your consent, given in your account settings and revocable at any time.
@@ -45,7 +47,7 @@ No data is sold or rented. Sweyl may partner with sports platforms, for example 
 
 - **Your club**, depending on your role. A club's data is never accessible to another club.
 - **The publisher**, to run the service and answer support requests.
-- **Our technical providers** (hosting, storage, email delivery, notifications, error tracking, payment), strictly within the limits of their task and under contract.
+- **Our technical providers** (hosting, storage, email delivery, notifications, error tracking, usage measurement, payment), strictly within the limits of their task and under contract.
 - **Partner sports platforms**, only with your consent, given in your account settings (see section 3).
 - **The authorities**, only on a legally grounded request.
 
@@ -56,6 +58,7 @@ Some providers are located outside the European Union. These transfers are cover
 - The account is kept as long as it exists, and erased within 30 days of a deletion request. An account inactive for 3 years is deleted, after a warning email.
 - The sporting history (games, statistics, attendance, assessments) remains in the club's history.
 - Videos are deleted after the option hosting them ends.
+- Usage measurements are kept for at most 13 months, hosted in the European Union by our provider (PostHog).
 - Accounting records are kept for 10 years, the legal period.
 
 ## 7. Your rights
@@ -72,7 +75,7 @@ Exchanges are encrypted, data is encrypted at rest, and access is checked by the
 
 ## 9. Cookies
 
-The www.sweyl.com website sets no advertising or tracking cookie, only two preference cookies (language and theme) (see the [legal notice](/mentions-legales)). The application uses only the storage strictly needed for it to work.
+The www.sweyl.com website sets no advertising or tracking cookie, only two preference cookies (language and theme) (see the [legal notice](/mentions-legales)). The application uses the storage needed for it to work and, for the usage measurement described in section 2, an identifier kept on your device: on pages available without signing in, and once signed in if you accepted it. It is used neither for advertising nor to track you across other websites or apps.
 
 ## 10. Changes to this policy
 
