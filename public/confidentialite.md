@@ -20,6 +20,7 @@ Les données sont traitées par **{{publisherName}}**, {{publisherLegalForm}}, {
 - **Contenus déposés** : vidéos, enregistrements vocaux, photos et documents, accessibles aux seuls membres autorisés.
 - **Personnes extérieures à Sweyl** : le staff d'un club peut prendre des notes sur des joueurs adverses, visibles de lui seul et sous sa responsabilité. Nous reprenons aussi les coordonnées publiques des clubs publiées par les fédérations sportives, comme la Fédération française de basketball.
 - **Abonnements** : l'offre souscrite et ses dates. Un achat dans l'application est payé auprès d'Apple ou de Google : nous ne recevons jamais vos données de carte.
+- **Mesure d'utilisation** : les écrans consultés, les fonctionnalités employées et des enregistrements de sessions dont les textes et les champs de saisie sont masqués, rattachés à un identifiant technique du compte, jamais au nom, à l'adresse e-mail ni aux contenus saisis. Sur les pages accessibles sans connexion (accueil, connexion, calendrier partagé par un club), elle n'est rattachée à aucun compte. L'adresse IP n'est pas conservée.
 - **Données techniques** : rapports d'erreur servant à corriger l'application, débarrassés de vos identifiants de connexion et du contenu de vos saisies, et éléments conservés sur votre appareil pour son fonctionnement (session, préférences).
 
 Nous ne collectons ni localisation, ni contacts, ni identifiant publicitaire. Le micro ne sert qu'à l'enregistrement d'un commentaire vocal.
@@ -28,6 +29,7 @@ Nous ne collectons ni localisation, ni contacts, ni identifiant publicitaire. Le
 
 - **Fournir le service** et gérer les abonnements : exécution du contrat qui lie l'utilisateur, ou son club, à l'éditeur.
 - **Assurer la sécurité** et corriger les erreurs : intérêt légitime de l'éditeur.
+- **Améliorer l'application** par la mesure d'utilisation : votre consentement, donné en acceptant les conditions générales d'utilisation et modifiable à tout moment dans les réglages de l'application ; le refuser ne limite aucune fonctionnalité. Pour le compte d'un mineur, ce choix revient à ses représentants légaux. Sur les pages accessibles sans connexion, la mesure n'est rattachée à personne et repose sur l'intérêt légitime de l'éditeur.
 - **Respecter nos obligations légales**, notamment comptables.
 
 Aucune donnée n'est vendue ni louée. Sweyl peut s'associer à des plateformes sportives partenaires, par exemple pour des journées de détection : vos données ne leur sont transmises qu'avec votre accord, donné depuis les paramètres de votre compte et retirable à tout moment.
@@ -43,7 +45,7 @@ Aucune donnée n'est vendue ni louée. Sweyl peut s'associer à des plateformes 
 
 - **Votre club**, selon votre rôle. Les données d'un club ne sont jamais accessibles à un autre club.
 - **L'éditeur**, pour faire fonctionner le service et répondre aux demandes d'assistance.
-- **Nos prestataires techniques** (hébergement, stockage, envoi d'e-mails, notifications, suivi des erreurs, paiement), dans la stricte limite de leur mission et sous contrat.
+- **Nos prestataires techniques** (hébergement, stockage, envoi d'e-mails, notifications, suivi des erreurs, mesure d'utilisation, paiement), dans la stricte limite de leur mission et sous contrat.
 - **Les plateformes sportives partenaires**, uniquement avec votre accord, donné depuis les paramètres de votre compte (voir la section 3).
 - **Les autorités**, uniquement sur demande légalement fondée.
 
@@ -54,6 +56,7 @@ Certains prestataires sont situés hors de l'Union européenne. Ces transferts s
 - Le compte est conservé tant qu'il existe, et effacé dans les 30 jours suivant une demande de suppression. Un compte inactif depuis 3 ans est supprimé, après un e-mail de prévenance.
 - L'historique sportif (matchs, statistiques, présences, appréciations) reste dans l'historique du club.
 - Les vidéos sont supprimées après la fin de l'option qui les héberge.
+- Les mesures d'utilisation sont conservées 13 mois au plus, hébergées dans l'Union européenne par notre prestataire (PostHog).
 - Les pièces comptables sont conservées 10 ans, durée légale.
 
 ## 7. Vos droits
@@ -70,7 +73,7 @@ Les échanges sont chiffrés, les données sont chiffrées au repos, et l'accès
 
 ## 9. Cookies
 
-Le site www.sweyl.com ne dépose aucun cookie publicitaire ni de suivi, seulement deux cookies de préférence (langue et thème) (voir les [mentions légales](/mentions-legales)). L'application n'utilise que le stockage strictement nécessaire à son fonctionnement.
+Le site www.sweyl.com ne dépose aucun cookie publicitaire ni de suivi, seulement deux cookies de préférence (langue et thème) (voir les [mentions légales](/mentions-legales)). L'application utilise le stockage nécessaire à son fonctionnement et, pour la mesure d'utilisation décrite à la section 2, un identifiant conservé sur votre appareil : sur les pages accessibles sans connexion, et une fois connecté si vous l'avez accepté. Il ne sert ni à la publicité ni à vous suivre sur d'autres sites ou applications.
 
 ## 10. Modification de cette politique
 
