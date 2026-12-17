@@ -5,10 +5,14 @@
   },
   "header": {
     "nav": {
-      "vision": "Visión",
-      "season": "Temporada 26/27",
-      "contact": "Contacto"
-    }
+      "coach": "Entrenadores",
+      "player": "Jugadores",
+      "family": "Familias",
+      "club": "Clubes",
+      "app": "La app"
+    },
+    "menu": "Menú",
+    "close": "Cerrar el menú"
   },
   "cta": {
     "label": "Crear mi club",
@@ -16,40 +20,27 @@
     "microShort": "Gratis para entrenadores y presidentes · Listo en 2 minutos",
     "app": "Acceder a la app",
     "appMicro": "Con la invitación de tu club",
-    "badge": "Temporada 2026/27 · Acceso abierto"
+    "badge": "Temporada 2026/27"
   },
   "hero": {
-    "title": "¿Sigues entrenando\n*a ciegas*?",
-    "sub": "Mientras los profesionales deciden con datos, tú sigues apuntando en un papel o en Excel.",
-    "subMore": "SWEYL convierte tu club amateur en una máquina que progresa de verdad.",
-    "proof": "Ya {{players}} jugadores · {{coaches}} entrenadores",
-    "board": {
-      "live": "Live",
-      "quarter": "C4",
-      "home": "Tu equipo",
-      "visitors": "Visitantes",
-      "sheet": "Acta al día",
-      "pts": "Pts",
-      "reb": "Reb",
-      "ast": "Asis"
-    },
-    "events": {
-      "visitors": "Visitantes",
-      "coach": "Entrenador",
-      "threePoints": "3 pts",
-      "twoPoints": "2 pts",
-      "onePoint": "1 pt",
-      "rebound": "Rebote",
-      "steal": "Robo",
-      "block": "Tapón",
-      "assist": "Asistencia",
-      "timeout": "Tiempo muerto"
+    "eyebrow": "Baloncesto amateur · Temporada 2026/27",
+    "title": "Mira por fin\n*todo tu juego.*",
+    "sub": "Estadísticas en directo, acta automática, progresión de cada jugador. Toda la temporada de tu club, en una sola app.",
+    "proof": "Ya {{players}} jugadores · {{coaches}} entrenadores"
+  },
+  "statement": {
+    "text": "Del banquillo a la grada, Sweyl sigue cada partido, cada jugador y cada temporada. El entrenador decide con hechos, el jugador ve su progresión, y todo el club juega el mismo partido.",
+    "stats": {
+      "players": "Jugadores",
+      "coaches": "Entrenadores",
+      "clubs": "Clubes socios",
+      "games": "Partidos por semana"
     }
   },
   "problem": {
     "eyebrow": "Cada fin de semana, en cada pabellón",
-    "title": "El verdadero problema del *baloncesto amateur*",
-    "intro": "Lo das todo cada fin de semana. Pero sigues entrenando casi siempre por instinto.",
+    "title": "El verdadero problema\ndel *baloncesto amateur.*",
+    "intro": "Lo das todo cada fin de semana. Pero sigues entrenando por instinto.",
     "cards": {
       "instinct": {
         "title": "Entrenas por instinto",
@@ -67,36 +58,49 @@
     "transition": "Y mientras tanto,\n*la temporada avanza.*",
     "season": "{{percent}} de la temporada {{season}} ya quedó atrás"
   },
-  "vision": {
+  "pillars": {
     "eyebrow": "Entrenadores · Jugadores · Familias · Directivos",
-    "title": "Todo el club,\n*por fin conectado.*",
-    "intro": "Todo el club, toda la temporada, en la misma app. Como los profesionales, pero hecha para el amateur.",
-    "benefits": {
-      "coach": {
-        "label": "Entrenador",
-        "title": "El entrenador por fin decide con datos",
-        "text": "Decides con hechos, antes, durante y después del partido."
-      },
-      "players": {
-        "label": "Jugadores",
-        "title": "Los jugadores ven su progresión",
-        "text": "Partido tras partido, en tiempo real. Y eso lo cambia todo en su motivación."
-      },
-      "family": {
-        "label": "Padres y aficionados",
-        "title": "La familia sigue el partido en directo",
-        "text": "Incluso desde casa. El marcador, las estadísticas, las notificaciones."
-      },
-      "president": {
-        "label": "Presidente",
-        "title": "El presidente ve todo el club",
-        "text": "Sin perseguir a los entrenadores. Asistencia, compromiso, progresión."
-      }
+    "title": "Todo el club,\n*en la misma app.*",
+    "sub": "Cada uno ve lo que le importa. Todos ven el mismo partido.",
+    "live": {
+      "eyebrow": "El directo",
+      "title": "Cada canasta,\n*en directo.*",
+      "sub": "Un jugador en el banquillo registra el partido en su móvil. El marcador y las estadísticas llegan en directo a todo el club.",
+      "detail": "El acta se rellena sola. En la bocina, todo está ahí.",
+      "link": "Crear mi club"
+    },
+    "coach": {
+      "eyebrow": "Entrenadores",
+      "title": "Decide con\n*hechos.*",
+      "sub": "Prepara el partido, lee el juego durante, revisa cada jugada después. El vídeo se sincroniza con las estadísticas.",
+      "detail": "Una valoración para cada jugador, escrita o por voz. Se acabó el «me da la impresión de que…».",
+      "link": "Crear mi club"
+    },
+    "player": {
+      "eyebrow": "Jugadores",
+      "title": "Tu progresión,\n*partido a partido.*",
+      "sub": "Tu ficha de temporada, tus promedios, tu curva. Sabes dónde estás y qué te queda por trabajar.",
+      "detail": "Un solo perfil, de club en club: tu historia te sigue.",
+      "link": "Acceder a la app"
+    },
+    "family": {
+      "eyebrow": "Familias",
+      "title": "El partido, incluso\n*lejos de la grada.*",
+      "sub": "El marcador en directo, el resultado del fin de semana, la próxima cita. Una notificación, y estás ahí.",
+      "detail": "El calendario del club, siempre al día, en tu bolsillo.",
+      "link": "Acceder a la app"
+    },
+    "club": {
+      "eyebrow": "Presidentes y directivos",
+      "title": "Todo el club,\n*de un vistazo.*",
+      "sub": "Todos los equipos, la asistencia a los entrenamientos, las tareas de partido. Sin perseguir a los entrenadores.",
+      "detail": "Plantillas y calendario de la FFBB importados de una vez. Tu club está listo en 2 minutos.",
+      "link": "Crear mi club"
     }
   },
   "steps": {
     "eyebrow": "Puesta en marcha",
-    "title": "En 3 pasos, tu club *sube de nivel.*",
+    "title": "Listo para el próximo partido\n*en 3 pasos.*",
     "label": "Paso {{number}}",
     "items": {
       "activate": {
@@ -114,58 +118,9 @@
     },
     "closing": "Hasta un U15 puede llevar las estadísticas.\n*Está hecho para eso.*"
   },
-  "forWho": {
-    "eyebrow": "Para quién",
-    "title": "Tú *eres…*",
-    "sub": "Entrenador, presidente, jugador o padre: cada uno ve lo que le importa.",
-    "roles": {
-      "coach": {
-        "label": "Entrenador",
-        "text": "Prepara tus partidos, decide en directo, analiza después. Nunca más «me da la impresión de que…».",
-        "proofs": {
-          "video": "El vídeo sincronizado con las estadísticas",
-          "sheet": "El acta que se rellena sola",
-          "feedback": "Un balance para cada jugador"
-        }
-      },
-      "president": {
-        "label": "Presidente",
-        "text": "Tu club de un vistazo. Compromiso, asistencia, progresión de cada equipo.",
-        "proofs": {
-          "teams": "Todos los equipos en una pantalla",
-          "attendance": "La asistencia a los entrenamientos",
-          "import": "Plantillas y calendario importados de golpe"
-        }
-      },
-      "player": {
-        "label": "Jugador",
-        "text": "Tu perfil, tus estadísticas, tu progresión. Tu historia te sigue, aunque cambies de club.",
-        "proofs": {
-          "season": "Tu ficha de temporada y tus promedios",
-          "progress": "Tu curva, partido tras partido",
-          "career": "Un solo perfil, de club en club"
-        }
-      },
-      "parent": {
-        "label": "Padre o madre",
-        "text": "El directo y las notificaciones. Sigues de verdad el partido, incluso lejos de la grada.",
-        "proofs": {
-          "live": "El partido en directo",
-          "weekend": "El resultado del fin de semana",
-          "next": "La próxima cita"
-        }
-      }
-    }
-  },
   "proof": {
     "eyebrow": "Temporada 2026/27",
     "title": "Dejaron de entrenar\n*a ciegas.*",
-    "stats": {
-      "players": "Jugadores",
-      "coaches": "Entrenadores",
-      "clubs": "Clubes socios",
-      "games": "Partidos por semana"
-    },
     "quotes": {
       "amaury": {
         "role": "Entrenador, Départemental 1",
@@ -187,38 +142,24 @@
     "signed": "Ya han firmado para la temporada 26/27",
     "partners": "Nos acompañan"
   },
-  "beforeAfter": {
-    "eyebrow": "La diferencia",
-    "title": "Antes de SWEYL.\n*Con SWEYL.*",
-    "label": "Comparativa antes y con SWEYL",
-    "before": "Antes",
-    "after": "Con SWEYL",
-    "rows": {
-      "sheet": {
-        "before": "Hoja suelta o Excel",
-        "after": "Estadísticas en directo y acta automática"
-      },
-      "memory": {
-        "before": "Estadísticas olvidadas tras el partido",
-        "after": "Historial completo de cada jugador"
-      },
-      "feeling": {
-        "before": "Decisiones por intuición",
-        "after": "Decisiones basadas en hechos"
-      },
-      "feedback": {
-        "before": "Jugadores sin feedback",
-        "after": "Jugadores que ven su progresión"
-      },
-      "president": {
-        "before": "Presidente a oscuras",
-        "after": "Un club totalmente transparente"
-      },
-      "transfer": {
-        "before": "Historial perdido al cambiar de club",
-        "after": "Las estadísticas siguen al jugador a todas partes"
-      }
-    }
+  "app": {
+    "eyebrow": "iPhone · Android · Ordenador",
+    "title": "Sweyl,\n*en tu bolsillo.*",
+    "sub": "Muy pronto en el App Store y Google Play. Mientras tanto, Sweyl se instala desde el navegador, como una app.",
+    "open": "Abrir Sweyl en el navegador"
+  },
+  "pro": {
+    "eyebrow": "Sweyl Pro · De la PN a la N1",
+    "title": "¿Tu equipo apunta\n*más alto?*",
+    "sub": "Scouting del rival, estadísticas de los dos equipos, vídeo sincronizado con cada jugada. La herramienta de los cuerpos técnicos que preparan cada partido.",
+    "link": "Descubrir Sweyl Pro",
+    "alt": "Preparación de un partido en Sweyl Pro, en tableta: plan de juego, sistemas y emparejamientos"
+  },
+  "story": {
+    "eyebrow": "Hecho en Reims",
+    "title": "Hecho por los clubes,\n*para los clubes.*",
+    "p1": "Sweyl nació a pie de pista, con entrenadores que aún anotaban las estadísticas en una esquina de un papel.",
+    "p2": "Cada pantalla se prueba en partido, el fin de semana, con los clubes que la usan. Son ellos quienes deciden lo que viene después."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -283,7 +224,8 @@
     "error": "Se ha producido un error. Vuelve a intentarlo o escríbenos directamente a {{email}}",
     "micro": "Sin compromiso · Te acompañamos de la A a la Z · Respuesta en 24 h",
     "okTitle": "Recibido.",
-    "okText": "Te llamamos en 24 h para enseñarte SWEYL en tu club."
+    "okText": "Te llamamos en 24 h para enseñarte SWEYL en tu club.",
+    "eyebrow": "Temporada 2026/27"
   },
   "exit": {
     "title": "¿Te vas *ya*?",
@@ -293,31 +235,44 @@
   },
   "shots": {
     "live": "Seguimiento de un partido en directo en la aplicación Sweyl",
-    "saisie": "Registro de estadísticas durante un partido en Sweyl",
     "coach": "Análisis de vídeo: la jugada revisada y asociada al jugador",
-    "coach2": "Inicio del entrenador: la semana de su equipo",
-    "joueur": "Ficha de partido de un jugador y sus puntos fuertes",
     "joueur2": "Perfil de temporada de un jugador y su progresión",
-    "familles": "Calendario de partidos y eventos del club",
     "familles2": "Inicio de la familia: el resultado del fin de semana y el próximo partido",
-    "club": "Asistencia a los entrenamientos, equipo por equipo",
     "club2": "Vista del club: todos los equipos de la temporada"
+  },
+  "photos": {
+    "home-hero": "Un jugador ataca el aro durante un partido de baloncesto amateur",
+    "home-collage-1": "Manos sobre el balón en la línea de tiros libres",
+    "home-collage-2": "El banquillo celebra una canasta",
+    "home-collage-3": "Un entrenador habla con su jugador a pie de pista",
+    "home-collage-4": "Unos padres siguen el partido desde la grada",
+    "home-problem": "Un entrenador anota el partido en una hoja de papel",
+    "home-live": "Un jugador registra las estadísticas desde el banquillo",
+    "home-coach": "Tiempo muerto alrededor del entrenador",
+    "home-player": "Un jugador mira sus estadísticas después del partido",
+    "home-family": "Aficionados siguen el partido desde la grada",
+    "home-club": "Voluntarios del club en la mesa de anotación",
+    "home-story": "A pie de pista, en Reims",
+    "home-final": "Un equipo en círculo antes del partido"
   },
   "footer": {
     "tagline": "La primera herramienta hecha de verdad para el baloncesto amateur.",
     "columns": {
-      "product": "Producto",
+      "product": "Sweyl",
       "contact": "Contacto",
-      "follow": "Síguenos"
+      "follow": "Síguenos",
+      "app": "La app"
     },
     "links": {
-      "vision": "Visión",
-      "forWho": "¿Para quién?",
-      "season": "Temporada 26/27",
-      "faq": "FAQ",
+      "coach": "Entrenadores",
+      "player": "Jugadores",
+      "family": "Familias",
+      "club": "Clubes",
+      "faq": "Preguntas",
       "signup": "Crear mi club",
       "app": "Acceder a la app",
-      "demo": "Pedir una demo"
+      "demo": "Pedir una demo",
+      "pro": "Sweyl Pro"
     },
     "signature": "Hecho por los clubes, para los clubes"
   }

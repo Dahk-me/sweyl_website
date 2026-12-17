@@ -1,8 +1,9 @@
 /**
- * La structure de sweyl.com : sections, listes, chiffres et captures. Les textes vivent dans les
- * fichiers de langue (`src/i18n/locales/<langue>/home.json`), traduits en anglais et en espagnol.
- * Tutoiement, phrases courtes, un seul appel à l'action répété partout (`cta.label`), qui mène
- * toujours au formulaire. Dans les titres, « *mot* » passe en orange et « \n » revient à la ligne.
+ * La structure de sweyl.com : sections, listes, chiffres, photos et captures. Les textes vivent
+ * dans les fichiers de langue (`src/i18n/locales/<langue>/home.json`), traduits en anglais et en
+ * espagnol. Tutoiement, phrases courtes, un seul appel à l'action répété partout (`cta.label`),
+ * qui mène toujours à l'inscription du club. Dans les titres, « *mot* » passe en orange et « \n »
+ * revient à la ligne.
  */
 /**
  * Les ancres de la page. `vision`, `season` et `join` existaient avant la refonte du 23/10/2026 :
@@ -13,6 +14,9 @@ export const ANCHORS = {
   heroJoin: 'hero-join',
   problem: 'problem',
   vision: 'vision',
+  app: 'app',
+  pro: 'pro',
+  story: 'story',
   season: 'season',
   forWho: 'for-who',
   proof: 'proof',
@@ -24,33 +28,47 @@ export const ANCHORS = {
 /** Les deux destinations des boutons : l'inscription d'un club, ou l'application pour qui y a déjà un compte. */
 export const CTA = { signup: 'signup', app: 'app' }
 
-/** Le menu du header ; libellés dans header.nav.<id>. */
+/**
+ * Le menu du header, vers les sections de la page ; libellés dans header.nav.<id>. Chaque profil a
+ * sa section : le visiteur clique sur ce qu'il est (refonte du 17/12/2026, sur le modèle des
+ * grands sites du sport, qui rangent leur offre par public).
+ */
 export const NAV = [
-  { id: 'vision', anchor: ANCHORS.vision },
-  { id: 'season', anchor: ANCHORS.season },
-  { id: 'contact', anchor: ANCHORS.join },
+  { id: 'coach', anchor: 'coach' },
+  { id: 'player', anchor: 'player' },
+  { id: 'family', anchor: 'family' },
+  { id: 'club', anchor: 'club' },
+  { id: 'app', anchor: 'app' },
 ]
 
 /** Les trois douleurs, dans problem.cards.<id>. */
 export const PROBLEMS = ['instinct', 'blind', 'fog']
 
-/** Les quatre bénéfices, en liste à côté du téléphone. Textes dans vision.benefits.<id>. */
-export const BENEFITS = ['coach', 'players', 'family', 'president']
+/**
+ * Les cinq temps forts, un par section, dans pillars.<id>. `photo` est l'emplacement de photo
+ * (`lib/photos.js`), `shot` la capture de l'application posée dessus (`/assets/app/<shot>_<thème>.webp`),
+ * `cta` la destination du lien : le coach et le président créent leur club, le joueur et la
+ * famille ne créent rien, leur club les invite.
+ */
+export const PILLARS = [
+  { id: 'live', photo: 'home-live', shot: 'live', cta: CTA.signup },
+  { id: 'coach', photo: 'home-coach', shot: 'coach', cta: CTA.signup },
+  { id: 'player', photo: 'home-player', shot: 'joueur2', cta: CTA.app },
+  { id: 'family', photo: 'home-family', shot: 'familles2', cta: CTA.app },
+  { id: 'club', photo: 'home-club', shot: 'club2', cta: CTA.signup },
+]
+
+/**
+ * Les deux colonnes qui défilent dans le hero : des photos de salle et de vraies captures,
+ * mêlées, pour que le visiteur voie à la fois le terrain et l'application.
+ */
+export const COLLAGE = [
+  [{ photo: 'home-collage-1' }, { shot: 'live' }, { photo: 'home-collage-2' }, { shot: 'joueur2' }],
+  [{ shot: 'familles2' }, { photo: 'home-collage-3' }, { shot: 'club2' }, { photo: 'home-collage-4' }],
+]
 
 /** Les trois gestes de la mise en route, dans steps.items.<id>. */
 export const STEPS = ['activate', 'bench', 'everyone']
-
-/**
- * Les rôles du sélecteur « Pour qui », dans forWho.roles.<id>. `shot` est l'emplacement de capture
- * (`lib/appShots.js`), `cta` la destination de son bouton : le coach et le président créent leur
- * club, le joueur et le parent ne créent rien, leur club les invite, ils accèdent à l'app.
- */
-export const ROLES = [
-  { id: 'coach', shot: 'coachs', cta: CTA.signup, proofs: ['video', 'sheet', 'feedback'] },
-  { id: 'president', shot: 'dirigeants', cta: CTA.signup, proofs: ['teams', 'attendance', 'import'] },
-  { id: 'player', shot: 'joueurs', cta: CTA.app, proofs: ['season', 'progress', 'career'] },
-  { id: 'parent', shot: 'familles', cta: CTA.app, proofs: ['live', 'weekend', 'next'] },
-]
 
 /**
  * Chiffres réels des clubs, donnés par Ismail le 29/08/2026 et repris par le brief du 23/10/2026.
@@ -76,9 +94,6 @@ export const TESTIMONIALS = [
   { id: 'aniss', name: 'Aniss' },
   { id: 'will', name: 'Big Will' },
 ]
-
-/** Les lignes du comparatif, dans beforeAfter.rows.<id>.{before,after}. */
-export const BEFORE_AFTER = ['sheet', 'memory', 'feeling', 'feedback', 'president', 'transfer']
 
 /** Les objections, dans l'ordre d'affichage ; question et réponse dans faq.items.<id>. */
 export const FAQS = ['free', 'tech', 'ffbb', 'mistakes', 'transfer', 'onboarding', 'devices']

@@ -21,7 +21,7 @@
   },
   "sections": {
     "scouting": {
-      "eyebrow": "01 · Le scouting · Avant le match",
+      "eyebrow": "Le scouting · Avant le match",
       "title": "Leur jeu. *Vos duels.*",
       "sub": "Leurs systèmes, leurs défenses, leurs joueurs, sur une fiche qui grandit saison après saison. Vous posez les duels, vous publiez : chacun de vos joueurs sait qui il prend, et peut l’étudier à tête reposée.",
       "spec": {
@@ -40,7 +40,7 @@
       }
     },
     "opponents": {
-      "eyebrow": "02 · Leurs stats · Pendant le match",
+      "eyebrow": "Leurs stats · Pendant le match",
       "title": "Chaque adversaire a *sa ligne.*",
       "sub": "Leurs numéros, leurs tirs, leurs pertes, saisis sur le même écran que les vôtres. Au buzzer, vous savez qui vous a fait mal.",
       "spec": {
@@ -59,7 +59,7 @@
       }
     },
     "analysis": {
-      "eyebrow": "03 · Vos stats · Après le match",
+      "eyebrow": "Vos stats · Après le match",
       "title": "Le match, *expliqué.*",
       "sub": "Les séries, les pannes, l’adresse des deux camps. Et chaque tir, à sa place sur le terrain.",
       "spec": {
@@ -78,7 +78,7 @@
       }
     },
     "video": {
-      "eyebrow": "04 · La vidéo · Toute la semaine",
+      "eyebrow": "La vidéo · Toute la semaine",
       "title": "Chaque action *rejoue* son *instant.*",
       "sub": "Un clic sur une statistique, le film s’y cale. Saisissez depuis la vidéo : chaque action naît synchronisée.",
       "spec": {
@@ -148,5 +148,14 @@
     "backTitle": "RETOUR",
     "back": "Sweyl pour les clubs",
     "contactTitle": "CONTACT"
+  },
+  "band": {
+    "eyebrow": "La salle vidéo",
+    "title": "Chaque joueur revoit\n*ses actions.*"
+  },
+  "photos": {
+    "pro-hero": "Le banc d'une équipe de nationale pendant un match, l'adjoint suit les stats sur tablette",
+    "pro-video": "Une séance vidéo du staff devant le film du match",
+    "pro-lead": "Entre-deux d'un match de nationale"
   }
 }
