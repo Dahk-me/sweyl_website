@@ -7,6 +7,7 @@ import SiteSwitch from '../../components/SiteSwitch'
 import { mainSiteUrl } from '../../lib/siteUrls'
 import LanguageSwitch from '../../components/LanguageSwitch'
 import { DEMO_ANCHOR } from '../copy'
+import { ANALYTICS_ATTR } from '../../lib/analytics'
 
 // Le logo du site, puis la marque Pro dans son cadre.
 export function ProBrand() {
@@ -44,7 +45,7 @@ export default function ProHeader() {
           <span className="pro-theme-label">{t(theme === 'dark' ? 'common:theme.light' : 'common:theme.dark')}</span>
         </button>
         <SiteSwitch href={mainSiteUrl()} suffix="CLUB" label={t('header.back')} />
-        <a className="btn-primary pro-header-cta" href={`#${DEMO_ANCHOR}`}>{t('hero.cta')}<IconArrow size={14} /></a>
+        <a className="btn-primary pro-header-cta" href={`#${DEMO_ANCHOR}`} data-attr={ANALYTICS_ATTR.demoHeader}>{t('hero.cta')}<IconArrow size={14} /></a>
       </div>
     </header>
   )

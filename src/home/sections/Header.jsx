@@ -7,6 +7,7 @@ import LanguageSwitch from '../../components/LanguageSwitch'
 import SiteSwitch from '../../components/SiteSwitch'
 import { appUrl, clubSignupUrl, proUrl } from '../../lib/siteUrls'
 import { ANCHORS, NAV } from '../copy'
+import { ANALYTICS_ATTR } from '../../lib/analytics'
 
 /**
  * Le header, collé en haut tout au long de la page (refonte du 17/12/2026). Transparent sur la
@@ -56,7 +57,7 @@ export default function Header() {
         </nav>
 
         <div className="h-header-actions">
-          <a href={appUrl()} className="h-header-app">
+          <a href={appUrl()} className="h-header-app" data-attr={ANALYTICS_ATTR.app}>
             <IconUser size={15} />
             <span>{t('cta.app')}</span>
           </a>
@@ -65,7 +66,7 @@ export default function Header() {
             {theme === 'dark' ? <IconSun size={15} /> : <IconMoon size={15} />}
           </button>
           <SiteSwitch href={proUrl()} suffix="PRO" label="Sweyl Pro" />
-          <a href={clubSignupUrl()} className="btn-primary h-header-cta">
+          <a href={clubSignupUrl()} className="btn-primary h-header-cta" data-attr={ANALYTICS_ATTR.signupHeader}>
             {t('cta.label')}
             <IconArrow size={14} stroke={2} />
           </a>

@@ -5,6 +5,7 @@ import Photo from '../../components/Photo'
 import RevealTitle from '../../components/RevealTitle'
 import { DEMO_ANCHOR } from '../copy'
 import TacticBoard from './TacticBoard'
+import { ANALYTICS_ATTR } from '../../lib/analytics'
 
 /**
  * Un seul écran à l'arrivée : la photo d'un banc en plein match, la marque animée, l'accroche, la
@@ -27,7 +28,7 @@ export default function ProHero() {
         <RevealTitle as="h1" immediate delay={0.55} className="display" text={t('hero.title')} accentClass="pro-accent" />
         <p className="pro-hero-sub hero-rise" style={{ animationDelay: '0.9s' }}>{t('hero.sub')}</p>
         <div className="pro-hero-ctas hero-rise" style={{ animationDelay: '1.05s' }}>
-          <a className="btn-primary" href={`#${DEMO_ANCHOR}`}>{t('hero.cta')}<IconArrow size={14} /></a>
+          <a className="btn-primary" href={`#${DEMO_ANCHOR}`} data-attr={ANALYTICS_ATTR.demoHero}>{t('hero.cta')}<IconArrow size={14} /></a>
           <span className="pro-devices">{t('hero.devices')}</span>
         </div>
       </div>

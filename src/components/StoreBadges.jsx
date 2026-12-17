@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { STORE, STORES, storeIsLive } from '../lib/stores'
+import { ANALYTICS_ATTR } from '../lib/analytics'
 
 /**
  * Les badges App Store et Google Play, partagés par sweyl.com et pro.sweyl.com. Un store sans lien
@@ -46,7 +47,7 @@ export default function StoreBadges({ className = '', showSoon = true, size = 'm
             </>
           )
           return live ? (
-            <a key={store} className="store-badge" href={STORES[store].url} target="_blank" rel="noopener noreferrer">{content}</a>
+            <a key={store} className="store-badge" href={STORES[store].url} target="_blank" rel="noopener noreferrer" data-attr={`${ANALYTICS_ATTR.store}-${store}`}>{content}</a>
           ) : (
             <span key={store} className="store-badge is-soon" aria-disabled="true">{content}</span>
           )

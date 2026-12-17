@@ -5,6 +5,7 @@ import RevealTitle from '../../components/RevealTitle'
 import SweylProMark from '../../components/SweylProMark'
 import { proUrl } from '../../lib/siteUrls'
 import { ANCHORS } from '../copy'
+import { ANALYTICS_ATTR } from '../../lib/analytics'
 
 /**
  * Le passage vers l'offre Pro, pour les équipes de PN à N1 : la marque, une accroche, et la vraie
@@ -20,7 +21,7 @@ export default function ProTeaser() {
           <p className="eyebrow" data-reveal>{t('pro.eyebrow')}</p>
           <RevealTitle className="display h-title" text={t('pro.title')} />
           <p className="h-sub" data-reveal data-delay="1">{t('pro.sub')}</p>
-          <a className="btn-ghost h-pro-link" href={proUrl()} data-reveal data-delay="2">
+          <a className="btn-ghost h-pro-link" href={proUrl()} data-reveal data-delay="2" data-attr={ANALYTICS_ATTR.pro}>
             {t('pro.link')}
             <IconArrow size={15} stroke={2} />
           </a>

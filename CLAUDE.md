@@ -104,42 +104,76 @@ est-ce la section par défaut de n'importe quelle page de lancement ?*
 
 ## L'accueil sweyl.com
 
-Refondu le 23/10/2026 sur le brief « conversion d'abord » d'Ismail (`TODO.md`, lot 14). Il vit
-dans `src/home/`, sur le modèle de `src/pro/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
-**structure** (ordre des listes, chiffres, captures, ancres) dans `src/home/copy.js`, styles dans
+Refondu le 17/12/2026 sur la demande d'Ismail (« ça fait trop site généré par IA, sans images, pas
+humain ») et sur le modèle des grands sites du sport (Hudl) : **des photos de salle pour que chacun se
+reconnaisse**, de vraies captures, de très grands titres, des sections qui alternent sombre et clair.
+Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`, **structure**
+(sections, listes, chiffres, photos, captures, ancres) dans `src/home/copy.js`, styles dans
 `src/home/home.css` (préfixe `.h-`, mobile d'abord, jamais chargé par le Pro).
 
-- **L'ordre des sections est celui du brief** : hero, problème, transformation, 3 gestes, pour
-  qui, preuve, avant / après, FAQ, appel final et formulaire. Chaque section pousse vers le
-  bouton suivant.
+- **L'ordre suit le parcours** : hero, manifeste et chiffres, problème, cinq temps forts (direct,
+  coachs, joueurs, familles, clubs), 3 gestes, preuve, l'app sur les stores, récit, passage vers le
+  Pro, FAQ, appel final et formulaire. Accrocher, faire dire « c'est mon problème », montrer chaque
+  public, rassurer, convertir.
 - **Les ancres `#vision`, `#season` et `#join` ne se renomment pas** : des liens déjà envoyés aux
-  clubs y pointent (`ANCHORS` dans `copy.js`).
-- **Le hero montre ce que la saisie produit**, dessiné en CSS (`LiveBoard.jsx` : score, fil,
-  fiche du joueur), jamais l'écran de saisie. Noms inventés, aucun vrai club. À plat : ni
-  inclinaison, ni flottement, ni lueur orange.
-- **Sur le téléphone, le premier écran ne porte que la question, une phrase et le bouton** ; le
-  tableau dépasse du bas de l'écran pour appeler le défilement, la suite du texte vient sous lui
-  (*retour d'Ismail du 24/10/2026 : « trop condensé, ça ne donne pas envie d'aller plus loin »*).
-- **Les chiffres vivent une fois**, dans `STATS` de `copy.js`, et se formatent selon la langue
-  (`formatStat`) ; le hero et la preuve les lisent au même endroit.
-- **« Pour qui » est un sélecteur de grands mots**, comme les noms d'équipes d'un tableau
-  d'affichage, pas une grille de cartes. Chaque rôle a son bouton (`cta` dans `ROLES`) : coach et
-  président « Créer mon club », joueur et parent « Accéder à l'app ».
-- **Les logos défilent** (`Marquee`) : sur mobile, aucune ligne ne les tient tous
-  (*Ismail, 24/10/2026*).
+  clubs y pointent (`ANCHORS` dans `copy.js`). `#vision` est le manifeste, `#season` les 3 gestes.
+  Chaque temps fort porte l'ancre de son public (`#coach`, `#player`, `#family`, `#club`), cible du
+  menu du header, et `#app` le bandeau des stores.
+- **Le hero** : une photo plein cadre (toujours sombre, quel que soit le thème), le titre qui monte
+  ligne à ligne, « Créer mon club », les badges des stores, et à droite deux colonnes qui défilent
+  en sens contraire, photos de terrain et **vraies captures** mêlées (`COLLAGE`). Sur téléphone, une
+  seule bande qui défile au-dessus du titre. L'ancien tableau de match dessiné en CSS (`LiveBoard`)
+  est supprimé.
+- **Un temps fort = une photo, la vraie capture posée dessus, un titre, deux phrases, un lien**
+  (`PILLARS`). Le côté de la photo alterne. Coach et président mènent à « Créer mon club », joueur
+  et famille à « Accéder à l'app » (leur club les invite). Ils remplacent le sélecteur « Pour qui »
+  et l'avant / après, supprimés.
+- **Les chiffres vivent une fois**, dans `STATS` de `copy.js`, posés tels quels sous le manifeste
+  (jamais de compteur qui monte), et se formatent selon la langue (`formatStat`).
+- **La preuve est sur fond clair quel que soit le thème** (`.h-force-light`) : la première citation
+  en très grand, les autres en ligne, puis les logos qui défilent (`Marquee`).
 - **Les 3 gestes gardent leur fil** : trois points reliés par une ligne qui se remplit,
   horizontal sur ordinateur, vertical sur mobile (*Ismail, 24/10/2026*).
 - ⚠️ **Le mot « pro » n'est jamais un niveau sur `sweyl.com`** (« ton club passe pro », « goes
   pro ») : le visiteur le confond avec l'offre **SWEYL PRO** (*Ismail, 24/10/2026*). « Comme chez
   les pros », qui parle des équipes professionnelles, et les citations des clubs restent permis.
-- **La barre d'appel du bas** (`src/components/StickyCta.jsx`, partagée avec le Pro) s'affiche
-  dès qu'on commence à défiler, sur mobile comme sur ordinateur, et reste jusqu'au pied de page,
-  qui lui réserve sa hauteur (`--sticky-cta-h`). C'est elle qui porte « Créer mon club » : **le
-  header n'a pas de bouton d'appel à l'action** (*Ismail, 24/10/2026*).
+- **Le header est collé en haut**, transparent sur la photo du hero, avec un fond dès qu'on défile.
+  Sur ordinateur : le menu par public (à partir de 1100 px), « Accéder à l'app », la langue, le
+  thème, « SWEYL PRO » et **« Créer mon club »**. ⚠️ Ce bouton dans le header **renverse la règle du
+  24/10/2026** (« le header n'a pas de bouton d'appel à l'action ») : la refonte du 17/12/2026 suit
+  les sites du sport, où le bouton reste à portée de main ; *à confirmer par Ismail*. Sur téléphone
+  et tablette étroite, le logo, « SWEYL PRO » et un menu plein écran ; « Créer mon club » vit alors
+  dans la barre du bas (`StickyCta`), qui ne s'affiche plus que sous 769 px.
 - **Invitation de sortie sur ordinateur** (`ExitIntent`), une fois par session, jamais avant huit
   secondes de lecture ni quand le formulaire est à l'écran ; elle mène à l'inscription.
-- `src/index.css` reste partagé avec le Pro : ses classes `hero-line`, `hero-logo`, `hero-rise`,
+- `src/index.css` reste partagé avec le Pro : ses classes `hero-logo`, `hero-rise`,
   `hero-wordmark` servent aux deux sites, la mise en page de chaque hero vit dans sa feuille.
+
+## Photos, stores et mouvement (les deux sites)
+
+- **Photos** : chaque emplacement est déclaré dans `src/lib/photos.js` (format, largeur, consigne)
+  et rendu par `src/components/Photo.jsx`. Tant que le fichier n'est pas posé (`ready: false`),
+  l'emplacement affiche son identifiant et sa consigne. La liste lisible des photos à trouver :
+  `docs/PHOTOS.md`. **Aucune mise en production avec un emplacement vide.** Vraies photos de salle ;
+  mineurs reconnaissables avec l'accord écrit des parents ; jamais de visage généré par IA à côté
+  d'une vraie citation (`marketing/regles/verite-produit.md`). Texte alternatif dans
+  `photos.<id>` des fichiers de langue.
+- **Stores** : les badges App Store et Google Play (`src/components/StoreBadges.jsx`) lisent leurs
+  liens dans `src/lib/stores.js`. Lien `null` = badge atténué et « Bientôt disponible » ; le jour de
+  la sortie, coller les deux liens suffit. Un QR code (`qr`) ne s'affiche que s'il est renseigné, et
+  jamais sur téléphone. Les noms des stores ne se traduisent pas.
+- **Mouvement** : `useReveal` pose la classe `in` à l'entrée à l'écran. `data-reveal` seul monte en
+  fondu, `data-reveal="clip"` découvre une image par un cache qui se retire (**jamais par
+  `clip-path`** : Chrome le compte dans l'IntersectionObserver, qui ne voit alors jamais l'élément
+  entrer), `RevealTitle` fait monter un grand titre ligne à ligne (son masque déborde vers le haut
+  pour ne pas couper les accents des capitales). Les photos marquées `parallax` glissent au
+  défilement en CSS seul (`animation-timeline: view()`). Tout se fige en mouvement réduit.
+- **Mesure d'audience** : PostHog (UE), dans un **projet distinct de celui de l'application**,
+  chargé seulement si `VITE_POSTHOG_SITE_KEY` existe (`src/lib/analytics.js`). Sans cookie ni
+  stockage, sans enregistrement de session. Un bouton qui compte porte un `data-attr` tiré de
+  `ANALYTICS_ATTR` ; jamais un champ du formulaire n'est envoyé. Mise en place : `docs/POSTHOG-SITE.md`.
+- **Toujours sombre, toujours clair** : `.h-force-dark` / `.pro-force-dark` (texte posé sur une
+  photo) et `.h-force-light` (la preuve) redéclarent les jetons de couleur, quel que soit le thème.
 
 ## pro.sweyl.com, l'offre Pro
 
@@ -167,7 +201,11 @@ au **staff d'une équipe de prénationale à N1**, pas aux clubs amateurs.
 - **Le hero tient en un seul écran** à l'arrivée, comme l'accueil de sweyl.com : logo animé et
   « SWEYL PRO », accroche, démo. Rien d'autre (l'index des piliers en est sorti pour aérer).
 - **Chaque titre porte son mot en orange**, écrit `*mot*` dans les fichiers de langue (rendu par
-  `src/components/Accent.jsx`).
+  `src/components/Accent.jsx` ou `RevealTitle.jsx`). Les eyebrows des piliers n'ont plus de numéro
+  (« Le scouting · Avant le match ») : la numérotation décorative est bannie.
+- **Trois photos** depuis le 17/12/2026 : le banc en plein match sous le hero (le système joué se
+  trace par-dessus), la salle vidéo en bande plein cadre avant le pilier vidéo (`FilmBand`), un
+  entre-deux sous la demande de démo.
 - ⛔ **Jamais l'écran de saisie** dans une capture du site, aujourd'hui comme demain : on montre ce
   que la saisie produit (box score, analyse), pas le geste. Le texte peut dire qu'elle se fait
   « sur le même écran que les vôtres ».
@@ -186,14 +224,14 @@ au **staff d'une équipe de prénationale à N1**, pas aux clubs amateurs.
 texte, « PRO » en orange, cadre orange. Elle remplace le bandeau du handoff, qui disparaissait au
 premier défilement (*arbitrage d'Ismail du 19/10/2026*).
 
-⚠️ **Les deux headers sont symétriques** (*Ismail, 24/10/2026*). Tout à droite, un **vrai bouton
-de passage vers l'autre site** (`src/components/SiteSwitch.jsx` : pastille cadrée d'orange,
-flèche, survol plein) : « SWEYL PRO » sur `sweyl.com`, « SWEYL CLUB » sur `pro.sweyl.com`. Aucun
-bouton d'appel à l'action dans le header : « Créer mon club » et « Réserver une démo » vivent dans
-la barre du bas (`StickyCta`), affichée dès qu'on défile ; seul `sweyl.com` y ajoute le lien
-discret « Accéder à l'app ». Sur mobile, les deux headers ne gardent que le logo à gauche, pour
-laisser la place au bouton. Toucher à l'un, c'est toucher à l'autre. Sur la page Pro, la marque
-suit le logo, à la place du mot SWEYL.
+⚠️ **Les deux headers sont symétriques** (*Ismail, 24/10/2026*, revu le 17/12/2026). Collés en haut,
+transparents sur la photo du hero, un fond dès qu'on défile. Un **vrai bouton de passage vers
+l'autre site** (`src/components/SiteSwitch.jsx` : pastille cadrée d'orange, flèche, survol plein) :
+« SWEYL PRO » sur `sweyl.com`, « SWEYL CLUB » sur `pro.sweyl.com`. Tout à droite sur ordinateur,
+le bouton d'appel de chaque site (« Créer mon club », « Réserver une démo ») ; sur téléphone, il
+vit dans la barre du bas (`StickyCta`), affichée dès qu'on défile et masquée au-delà de 768 px.
+Toucher à l'un, c'est toucher à l'autre. Sur la page Pro, la marque suit le logo, à la place du
+mot SWEYL.
 
 **Captures recomposées** : une capture peut réagencer les vrais composants de l'application (la
 capture d'analyse place le fil du match et l'adresse à gauche, la carte des tirs à droite), jamais

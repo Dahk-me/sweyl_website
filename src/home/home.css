@@ -32,7 +32,7 @@ html.h-menu-lock { overflow: hidden; }
 .h-head { max-width: 900px; margin-bottom: 48px; }
 .h-head--wide { max-width: 1100px; }
 .h-eyebrow { font-size: 11px; margin-bottom: 18px; }
-.h-title { font-size: clamp(42px, 12vw, 64px); line-height: 0.92; color: var(--fg); }
+.h-title { font-size: clamp(42px, 12vw, 64px); line-height: 0.95; color: var(--fg); }
 .h-sub { margin-top: 20px; font-size: 17px; line-height: 1.55; color: var(--fg-2); max-width: 34em; }
 .h-title, .h-pillar-title, .h-final-title, .h-app-title, .h-problem-transition, .h-how-closing { text-wrap: balance; }
 
@@ -87,6 +87,7 @@ html.h-menu-lock { overflow: hidden; }
 .h-hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: #0a0a0a; padding: calc(var(--h-header-h) + 40px) 0 56px; }
 .h-hero-photo .photo-slot-label, .h-final-photo .photo-slot-label { position: absolute; z-index: 3; right: 16px; top: calc(var(--h-header-h) + 12px); max-width: 380px; padding: 0; text-align: right; }
 .h-final-photo .photo-slot-label { top: 16px; }
+@media (max-width: 768px) { .h-hero-photo .photo-slot-label { display: none; } }
 .h-hero-photo .photo-slot-label p, .h-final-photo .photo-slot-label p { display: none; }
 @media (min-width: 769px) {
   .h-hero-photo .photo-slot-label, .h-final-photo .photo-slot-label { top: auto; right: 24px; bottom: 20px; }
@@ -118,6 +119,17 @@ html.h-menu-lock { overflow: hidden; }
 .h-collage-tile--shot { position: relative; overflow: hidden; background: #1a1a1a; }
 .h-collage-tile--shot { display: grid; place-items: center; }
 .h-collage-tile--shot .h-phone { width: 62%; height: auto; }
+
+/* Sur téléphone, une seule colonne du collage devient une bande qui défile de droite à gauche,
+   au-dessus du titre. */
+@media (max-width: 768px) {
+  .h-collage { display: block; order: -1; margin: 0 -20px; overflow: hidden; }
+  .h-collage-col--down { display: none; }
+  .h-collage-track { flex-direction: row; gap: 10px; width: max-content; animation: collageLeft 38s linear infinite; }
+  .h-collage-tile { width: 112px; }
+  .h-hero-grid { gap: 28px; }
+}
+@keyframes collageLeft { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 5px)); } }
 
 /* ── Manifeste et chiffres ── */
 .h-statement { background: var(--bg); padding: 104px 0 88px; }
@@ -157,7 +169,7 @@ html.h-menu-lock { overflow: hidden; }
 [data-theme="light"] .h-pillar-phone .h-phone { filter: drop-shadow(0 20px 36px rgba(15,20,28,0.22)); }
 .h-pillar-copy { max-width: 560px; }
 .h-pillar-copy .eyebrow { font-size: 11px; margin-bottom: 16px; }
-.h-pillar-title { font-size: clamp(42px, 12vw, 64px); line-height: 0.92; color: var(--fg); }
+.h-pillar-title { font-size: clamp(42px, 12vw, 64px); line-height: 0.95; color: var(--fg); }
 .h-pillar-sub { margin-top: 22px; font-size: 18px; line-height: 1.5; color: var(--fg); }
 .h-pillar-detail { margin-top: 14px; font-size: 15.5px; line-height: 1.6; color: var(--fg-3); }
 .h-phone { display: block; user-select: none; }

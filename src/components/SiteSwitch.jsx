@@ -9,7 +9,7 @@ import { IconArrow } from './Icons'
  */
 export default function SiteSwitch({ href, suffix, label }) {
   return (
-    <a className="site-switch" href={href} aria-label={label}>
+    <a className="site-switch" href={href} aria-label={label} data-attr={`switch-${suffix.toLowerCase()}`}>
       <span className="sweyl-pro-mark-word">SWEYL</span>
       <span className="sweyl-pro-mark-pro">{suffix}</span>
       <IconArrow size={13} stroke={2} />
