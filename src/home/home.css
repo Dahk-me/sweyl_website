@@ -32,7 +32,7 @@ html.h-menu-lock { overflow: hidden; }
 .h-head { max-width: 900px; margin-bottom: 48px; }
 .h-head--wide { max-width: 1100px; }
 .h-eyebrow { font-size: 11px; margin-bottom: 18px; }
-.h-title { font-size: clamp(42px, 12vw, 64px); line-height: 0.95; color: var(--fg); }
+.h-title { font-size: clamp(42px, 12vw, 64px); line-height: 1; color: var(--fg); }
 .h-sub { margin-top: 20px; font-size: 17px; line-height: 1.55; color: var(--fg-2); max-width: 34em; }
 .h-title, .h-pillar-title, .h-final-title, .h-app-title, .h-problem-transition, .h-how-closing { text-wrap: balance; }
 
@@ -88,6 +88,8 @@ html.h-menu-lock { overflow: hidden; }
 .h-hero-photo .photo-slot-label, .h-final-photo .photo-slot-label { position: absolute; z-index: 3; right: 16px; top: calc(var(--h-header-h) + 12px); max-width: 380px; padding: 0; text-align: right; }
 .h-final-photo .photo-slot-label { top: 16px; }
 @media (max-width: 768px) { .h-hero-photo .photo-slot-label { display: none; } }
+/* Sur téléphone, le texte occupe toute la largeur : la photo s'assombrit de haut en bas, pas de gauche à droite. */
+@media (max-width: 768px) { .h-hero-shade { background: linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.7) 30%, rgba(10,10,10,0.88) 60%, #0a0a0a 100%); } }
 .h-hero-photo .photo-slot-label p, .h-final-photo .photo-slot-label p { display: none; }
 @media (min-width: 769px) {
   .h-hero-photo .photo-slot-label, .h-final-photo .photo-slot-label { top: auto; right: 24px; bottom: 20px; }
@@ -96,7 +98,8 @@ html.h-menu-lock { overflow: hidden; }
 .h-hero-photo img { animation: heroZoom 18s ease-out both; }
 @keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
 .h-hero-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.25) 35%, rgba(10,10,10,0.85) 78%, #0a0a0a 100%); }
+  background: linear-gradient(90deg, rgba(10,10,10,0.78) 0%, rgba(10,10,10,0.45) 45%, rgba(10,10,10,0.15) 75%),
+    linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.2) 35%, rgba(10,10,10,0.85) 80%, #0a0a0a 100%); }
 .h-hero-grid { position: relative; z-index: 2; display: grid; gap: 40px; }
 .h-hero-copy { max-width: 780px; }
 .h-hero .eyebrow { font-size: 11px; margin-bottom: 20px; }
@@ -169,7 +172,7 @@ html.h-menu-lock { overflow: hidden; }
 [data-theme="light"] .h-pillar-phone .h-phone { filter: drop-shadow(0 20px 36px rgba(15,20,28,0.22)); }
 .h-pillar-copy { max-width: 560px; }
 .h-pillar-copy .eyebrow { font-size: 11px; margin-bottom: 16px; }
-.h-pillar-title { font-size: clamp(42px, 12vw, 64px); line-height: 0.95; color: var(--fg); }
+.h-pillar-title { font-size: clamp(42px, 12vw, 64px); line-height: 1; color: var(--fg); }
 .h-pillar-sub { margin-top: 22px; font-size: 18px; line-height: 1.5; color: var(--fg); }
 .h-pillar-detail { margin-top: 14px; font-size: 15.5px; line-height: 1.6; color: var(--fg-3); }
 .h-phone { display: block; user-select: none; }
@@ -195,7 +198,7 @@ html.h-menu-lock { overflow: hidden; }
 .h-proof { background: var(--bg); padding-bottom: 72px; }
 .h-quote--lead { margin: 8px 0 56px; max-width: 1100px; }
 /* Le lead se lit en Anton, plus loin que les autres : sélecteur doublé pour passer devant .h-quote blockquote. */
-.h-quote.h-quote--lead blockquote { font-size: clamp(40px, 10.5vw, 96px); line-height: 0.95; color: var(--fg); text-wrap: balance; }
+.h-quote.h-quote--lead blockquote { font-size: clamp(40px, 10.5vw, 96px); line-height: 1.04; color: var(--fg); text-wrap: balance; }
 .h-quote--lead blockquote { quotes: '\201C' '\201D'; }
 :lang(fr) .h-quote--lead blockquote { quotes: '\00AB\00A0' '\00A0\00BB'; }
 :lang(es) .h-quote--lead blockquote { quotes: '\00AB' '\00BB'; }

@@ -1,6 +1,6 @@
 # Photos du site
 
-> Généré depuis `src/lib/photos.js` le 17/12/2026, qui fait foi. Une ligne par emplacement.
+> `src/lib/photos.js` fait foi (dimensions, source, consigne, et la méthode de conversion en WebP en tête de fichier). Mis à jour le 19/12/2026 : 14 photos posées sur 16, à partir des photos d'Ismail (`temp/Photos/`).
 
 ## Comment poser une photo
 
@@ -9,7 +9,7 @@
 3. Dans `src/lib/photos.js`, passer `ready: false` à `ready: true` sur sa ligne.
 4. Vérifier le texte alternatif dans `photos.<identifiant>` des fichiers de langue (`home.json` ou `pro.json`, trois langues) : il doit décrire la photo réelle.
 
-Tant qu’une photo manque, son emplacement affiche l’identifiant et la consigne ci-dessous : rien ne casse, mais **aucune mise en production avant que les seize soient posées**, ou que l’emplacement soit retiré.
+Tant qu’une photo manque, son emplacement affiche l’identifiant et la consigne ci-dessous : rien ne casse, mais en production, un emplacement vide n’affiche que le dessin du terrain, sans consigne.
 
 ## Règles
 
@@ -20,98 +20,82 @@ Tant qu’une photo manque, son emplacement affiche l’identifiant et la consig
 
 ## Les emplacements
 
-### `home-hero`
+### `home-hero` (posée)
 
-- **Où** : Accueil, hero plein cadre (texte à gauche, collage à droite)
-- **Format** : 16:9 paysage, 2400 px de large au minimum
-- **Ce qu’elle montre** : Action de match en salle, basket amateur : un joueur qui attaque le cercle, défenseur au contact, tribunes de gymnase floues derrière. Vraie lumière de salle. Sujet à droite, le texte se pose à gauche.
+- **Fichier** : 2400 × 1350 (16:9). Source : « Photo festive victoire avec tout le club en folie », recadrée.
+- **Ce qu’elle doit montrer** : Action ou émotion de match en salle, plein cadre. Vraie lumière de salle. Le texte se pose à gauche : la gauche doit pouvoir s'assombrir.
 
-### `home-collage-1`
+### `home-collage-1` (posée)
 
-- **Où** : Accueil, collage qui défile dans le hero
-- **Format** : 3:4 portrait, 800 px de large au minimum
-- **Ce qu’elle montre** : Gros plan : mains sur le ballon à la ligne des lancers francs, maillot de club amateur.
+- **Fichier** : 800 × 1067 (3:4). Source : « jeune joueur qui monte au layup vertical ».
+- **Ce qu’elle doit montrer** : Action de match en portrait, joueur en l’air ou au contact.
 
-### `home-collage-2`
+### `home-collage-2` (posée)
 
-- **Où** : Accueil, collage du hero
-- **Format** : 3:4 portrait, 800 px de large au minimum
-- **Ce qu’elle montre** : Le banc debout qui explose de joie sur un panier, serviettes et gourdes, ambiance de gymnase.
+- **Fichier** : 800 × 1067 (3:4). Source : « Joueur qui monte au dunk à l'échauffement ».
+- **Ce qu’elle doit montrer** : Action spectaculaire en portrait (dunk, contre, tir).
 
-### `home-collage-3`
+### `home-collage-3` (posée)
 
-- **Où** : Accueil, collage du hero
-- **Format** : 3:4 portrait, 800 px de large au minimum
-- **Ce qu’elle montre** : Coach accroupi en bord de terrain qui parle à un joueur, main sur l’épaule.
+- **Fichier** : 800 × 1067 (3:4). Source : « Coach qui parle à 2 filles sur le banc ».
+- **Ce qu’elle doit montrer** : Coach qui parle à ses joueurs ou joueuses, en portrait.
 
-### `home-collage-4`
+### `home-collage-4` (posée)
 
-- **Où** : Accueil, collage du hero
-- **Format** : 3:4 portrait, 800 px de large au minimum
-- **Ce qu’elle montre** : Parents en tribune, un téléphone à la main, qui réagissent à une action.
+- **Fichier** : 800 × 1067 (3:4). Source : « dribble entre les jambes en match d'une joueuse ».
+- **Ce qu’elle doit montrer** : Action de match en portrait, de préférence une joueuse.
 
-### `home-problem`
+### `home-problem` (posée)
 
-- **Où** : Accueil, section « Le vrai problème », à gauche, reste à l’écran pendant la lecture
-- **Format** : 4:5 portrait, 1200 px de large au minimum
-- **Ce qu’elle montre** : Coach amateur au bord du terrain, feuille de papier ou carnet à la main, concentré. Gymnase de club, pas une salle professionnelle.
+- **Fichier** : 1200 × 1501 (4:5). Source : « coach qui montre la plaquette au banc vertical ».
+- **Ce qu’elle doit montrer** : Coach amateur au bord du terrain, feuille, carnet ou plaquette à la main, concentré. Gymnase de club.
 
-### `home-live`
+### `home-live` (posée)
 
-- **Où** : Accueil, temps fort « Le direct », la capture du match en direct posée dessus
-- **Format** : 3:2 paysage, 1600 px de large au minimum
-- **Ce qu’elle montre** : Un jeune joueur assis sur le banc ou à la table de marque, téléphone en main, qui saisit le match. Le terrain flou derrière.
+- **Fichier** : 1600 × 1067 (3:2). Source : « Moi fondateur… pendant le cri à la mi-temps », recadrée (le téléphone de la capture se pose à droite).
+- **Ce qu’elle doit montrer** : Quelqu’un du club, téléphone en main, qui suit ou saisit le match. Le terrain ou l’équipe derrière.
 
-### `home-coach`
+### `home-coach` (posée)
 
-- **Où** : Accueil, temps fort « Coachs », la capture de l’analyse vidéo posée dessus
-- **Format** : 3:2 paysage, 1600 px de large au minimum
-- **Ce qu’elle montre** : Temps mort : le coach au centre, les joueurs penchés autour de lui, tablette ou tableau à la main.
+- **Fichier** : 1600 × 1067 (3:2). Source : « Coachs qui parlent au banc horizontal ».
+- **Ce qu’elle doit montrer** : Temps mort ou causerie : le coach face à son banc.
 
-### `home-player`
+### `home-player` (posée)
 
-- **Où** : Accueil, temps fort « Joueurs », la fiche de saison posée dessus
-- **Format** : 3:2 paysage, 1600 px de large au minimum
-- **Ce qu’elle montre** : Un joueur ou une joueuse en tir en suspension, ou assis après le match, serviette sur les épaules, qui regarde son téléphone.
+- **Fichier** : 1600 × 1067 (3:2). Source : « Cross en match d'une joueuse », recadrée sur l'action.
+- **Ce qu’elle doit montrer** : Un joueur ou une joueuse en action, ballon en main, en paysage.
 
-### `home-family`
+### `home-family` (posée)
 
-- **Où** : Accueil, temps fort « Familles », l’accueil famille posé dessus
-- **Format** : 3:2 paysage, 1600 px de large au minimum
-- **Ce qu’elle montre** : Famille ou supporters en tribune de gymnase, téléphone à la main, joie sur une action.
+- **Fichier** : 1600 × 1067 (3:2). Source : « Photo festive pompom girls » (un supporter filme au téléphone).
+- **Ce qu’elle doit montrer** : Supporters, familles ou animations du club, idéalement un téléphone qui filme ou suit le match.
 
-### `home-club`
+### `home-club` (posée)
 
-- **Où** : Accueil, temps fort « Présidents & dirigeants », la vue du club posée dessus
-- **Format** : 3:2 paysage, 1600 px de large au minimum
-- **Ce qu’elle montre** : Vie de club : président ou bénévoles à la table de marque ou à la buvette, des équipes de jeunes en arrière-plan.
+- **Fichier** : 1600 × 1067 (3:2). Source : « coach qui parle au banc horizontal » (staff et jeunes joueurs).
+- **Ce qu’elle doit montrer** : Vie de club : bénévoles, staff, jeunes équipes.
 
-### `home-story`
+### `home-story` (posée)
 
-- **Où** : Accueil, section « Fait par les clubs, pour les clubs »
-- **Format** : 4:5 portrait, 1200 px de large au minimum
-- **Ce qu’elle montre** : Le fondateur au bord d’un terrain à Reims, ou les coachs des clubs partenaires ensemble. Vraie photo, non posée.
+- **Fichier** : 1200 × 1501 (4:5). Source : « Cohésion entre deux joueurs vue de dos ».
+- **Ce qu’elle doit montrer** : Une image du club qui dit « ensemble » : cohésion, accolade, vestiaire. Vraie photo, non posée.
 
-### `home-final`
+### `home-final` (posée)
 
-- **Où** : Accueil, fond de l’appel final et du formulaire
-- **Format** : 16:9 paysage, 2400 px de large au minimum
-- **Ce qu’elle montre** : Équipe en cercle, mains au centre avant le match, vue de face ou de dessus. Ambiance dense, lumière de salle. Le texte se pose par-dessus : image plutôt sombre.
+- **Fichier** : 2400 × 1350 (16:9). Source : « Photo festive victoire avec tout le club en folie prise large », recadrée.
+- **Ce qu’elle doit montrer** : Tout le club ou toute l’équipe réunie. Le texte et le formulaire se posent par-dessus : l’image est fortement assombrie.
 
-### `pro-hero`
+### `pro-hero` (posée)
 
-- **Où** : Pro, hero plein cadre, le système joué se trace par-dessus à droite
-- **Format** : 16:9 paysage, 2400 px de large au minimum
-- **Ce qu’elle montre** : Banc d’une équipe de N2 ou N3 pendant un match : coach debout, assistant avec une tablette, public dans une grande salle. Sujet à droite, image plutôt sombre.
+- **Fichier** : 2400 × 1350 (16:9). Source : « Moi fondateur… pendant le cri à la mi-temps », recadrée (équipe seniors).
+- **Ce qu’elle doit montrer** : Banc d’une équipe de N2 ou N3 pendant un match : coach debout, assistant avec une tablette, public dans une grande salle. Sujet à droite, image plutôt sombre.
 
-### `pro-video`
+### `pro-video` (à trouver)
 
-- **Où** : Pro, bande plein cadre avant la vidéo
-- **Format** : 3:2 paysage, 1600 px de large au minimum
-- **Ce qu’elle montre** : Séance vidéo : staff ou joueurs devant un écran ou un ordinateur, image du match à l’écran, vestiaire ou salle de réunion.
+- **Fichier** : Attendue : 1600 × 1067 au moins (3:2), affichée plein cadre en bande.
+- **Ce qu’elle doit montrer** : Séance vidéo : staff ou joueurs devant un écran ou un ordinateur, image du match à l’écran, vestiaire ou salle de réunion.
 
-### `pro-lead`
+### `pro-lead` (à trouver)
 
-- **Où** : Pro, fond de la demande de démo
-- **Format** : 16:9 paysage, 2400 px de large au minimum
-- **Ce qu’elle montre** : Entre-deux d’un match de N1 ou N2 vu depuis la ligne de touche, ballon en l’air. Image sombre : le formulaire se pose par-dessus.
+- **Fichier** : Attendue : 2400 × 1350 (16:9).
+- **Ce qu’elle doit montrer** : Entre-deux d’un match de N1 ou N2 vu depuis la ligne de touche, ballon en l’air. Image sombre : le formulaire se pose par-dessus.

@@ -1,6 +1,11 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { PHOTOS, PHOTO_RATIO, photoSrc } from '../lib/photos'
+import { PRODUCTION_HOSTS } from '../lib/siteUrls'
+
+// En production, un emplacement vide reste discret (le terrain seul) : sa consigne ne sert qu'à
+// qui prépare le site, en local et en prévisualisation.
+const showSlotLabel = () => typeof window !== 'undefined' && !PRODUCTION_HOSTS.includes(window.location.hostname)
 
 /**
  * Une photo du site (`lib/photos.js`). Tant que le fichier n'est pas posé, un emplacement réservé
@@ -30,10 +35,10 @@ export default function Photo({ id, ns = 'home', fill = false, parallax = false,
             <path d="M390 30 H355 A92 92 0 0 0 355 210 H390" />
           </g>
         </svg>
-        <div className="photo-slot-label">
+        {showSlotLabel() && <div className="photo-slot-label">
           <span className="mono">Photo · {id}</span>
           {showBrief && <p>{photo.brief}</p>}
-        </div>
+        </div>}
       </div>
     )
   }

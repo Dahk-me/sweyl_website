@@ -153,8 +153,10 @@ Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
 
 - **Photos** : chaque emplacement est déclaré dans `src/lib/photos.js` (format, largeur, consigne)
   et rendu par `src/components/Photo.jsx`. Tant que le fichier n'est pas posé (`ready: false`),
-  l'emplacement affiche son identifiant et sa consigne. La liste lisible des photos à trouver :
-  `docs/PHOTOS.md`. **Aucune mise en production avec un emplacement vide.** Vraies photos de salle ;
+  l'emplacement affiche son identifiant et sa consigne, **sauf en production** où il ne garde que le
+  dessin du terrain (*Ismail, 19/12/2026* : on publie sans attendre les photos manquantes). Chaque
+  ligne porte en commentaire les dimensions du fichier et sa source, et la tête du fichier la
+  méthode de conversion en WebP (`cwebp`). La liste lisible : `docs/PHOTOS.md`. Vraies photos de salle ;
   mineurs reconnaissables avec l'accord écrit des parents ; jamais de visage généré par IA à côté
   d'une vraie citation (`marketing/regles/verite-produit.md`). Texte alternatif dans
   `photos.<id>` des fichiers de langue.

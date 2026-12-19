@@ -46,7 +46,7 @@
 /* Hero */
 .pro-hero { position: relative; overflow: hidden; min-height: 100svh; display: flex; align-items: center; isolation: isolate; }
 .pro-hero-shade { position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.7) 45%, rgba(10,10,10,0.45) 100%), linear-gradient(180deg, transparent 60%, #0a0a0a 100%); }
+  background: linear-gradient(90deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.74) 45%, rgba(10,10,10,0.7) 100%), linear-gradient(180deg, transparent 60%, #0a0a0a 100%); }
 .pro-hero-content { position: relative; z-index: 3; width: 100%; max-width: 1300px; margin: 0 auto; padding: 112px 32px 64px; }
 .pro-hero-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 36px; }
 .pro-hero-logo { width: 64px; }
@@ -78,7 +78,7 @@
 /* Sections */
 .pro-sec { padding: 140px 0; border-top: 1px solid var(--line); }
 .pro-sh .eyebrow { margin-bottom: 20px; }
-.pro-sh h2 { font-size: clamp(52px, 6vw, 96px); line-height: 0.9; }
+.pro-sh h2 { font-size: clamp(52px, 6vw, 96px); line-height: 0.98; }
 .pro-sh p { margin-top: 20px; font-size: 17px; line-height: 1.55; color: var(--fg-2); max-width: 560px; }
 
 /* Trois appareils */

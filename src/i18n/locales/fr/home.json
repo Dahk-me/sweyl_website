@@ -241,19 +241,19 @@
     "club2": "Vue du club : toutes les équipes de la saison"
   },
   "photos": {
-    "home-hero": "Un joueur attaque le cercle pendant un match de basket amateur",
-    "home-collage-1": "Mains sur le ballon à la ligne des lancers francs",
-    "home-collage-2": "Le banc célèbre un panier",
-    "home-collage-3": "Un coach parle à son joueur en bord de terrain",
-    "home-collage-4": "Des parents suivent le match en tribune",
-    "home-problem": "Un coach note le match sur une feuille de papier",
-    "home-live": "Un joueur saisit les stats du match depuis le banc",
-    "home-coach": "Temps mort autour du coach",
-    "home-player": "Un joueur regarde ses stats après le match",
-    "home-family": "Des supporters suivent le match en tribune",
-    "home-club": "Les bénévoles du club à la table de marque",
-    "home-story": "Au bord d'un terrain, à Reims",
-    "home-final": "Une équipe en cercle avant le match"
+    "home-hero": "Tout un club fête une victoire sur le terrain",
+    "home-collage-1": "Un jeune joueur monte au lay-up au contact",
+    "home-collage-2": "Un joueur monte au dunk à l'échauffement",
+    "home-collage-3": "Un coach parle à deux joueuses sur le banc",
+    "home-collage-4": "Une joueuse dribble entre les jambes en match",
+    "home-problem": "Un coach montre la plaquette à ses joueuses",
+    "home-live": "Pendant le cri de mi-temps, les stats du match sur un téléphone",
+    "home-coach": "Les coachs parlent au banc pendant un temps mort",
+    "home-player": "Une joueuse attaque en dribble face à son adversaire",
+    "home-family": "Un supporter filme la photo des pom-pom girls du club",
+    "home-club": "Le staff parle aux jeunes joueurs sur le banc",
+    "home-story": "Deux joueurs du club, bras dessus bras dessous",
+    "home-final": "Tout le club réuni sur le terrain après le match"
   },
   "footer": {
     "tagline": "Le premier outil vraiment fait pour le basket amateur.",
