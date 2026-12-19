@@ -50,12 +50,15 @@ export const PROBLEMS = ['instinct', 'blind', 'fog']
  * `cta` la destination du lien : le coach et le président créent leur club, le joueur et la
  * famille ne créent rien, leur club les invite.
  */
+/** Côté de l'iPhone sur téléphone, choisi photo par photo pour ne pas couvrir la scène. */
+export const PHONE_SIDE = { left: 'left', right: 'right' }
+
 export const PILLARS = [
-  { id: 'live', photo: 'home-live', shot: 'live', cta: CTA.signup },
-  { id: 'coach', photo: 'home-coach', shot: 'coach', cta: CTA.signup },
-  { id: 'player', photo: 'home-player', shot: 'joueur2', cta: CTA.app },
-  { id: 'family', photo: 'home-family', shot: 'familles2', cta: CTA.app },
-  { id: 'club', photo: 'home-club', shot: 'club2', cta: CTA.signup },
+  { id: 'live', photo: 'home-live', shot: 'live', cta: CTA.signup, phoneSide: PHONE_SIDE.left },
+  { id: 'coach', photo: 'home-coach', shot: 'coach', cta: CTA.signup, phoneSide: PHONE_SIDE.left },
+  { id: 'player', photo: 'home-player', shot: 'joueur2', cta: CTA.app, phoneSide: PHONE_SIDE.right },
+  { id: 'family', photo: 'home-family', shot: 'familles2', cta: CTA.app, phoneSide: PHONE_SIDE.right },
+  { id: 'club', photo: 'home-club', shot: 'club2', cta: CTA.signup, phoneSide: PHONE_SIDE.left },
 ]
 
 /**

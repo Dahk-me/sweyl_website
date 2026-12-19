@@ -22,7 +22,7 @@ function Pillar({ pillar, index }) {
   const flip = index % 2 === 1
 
   return (
-    <article id={pillar.id} className={`h-pillar${flip ? ' h-pillar--flip' : ''}`}>
+    <article id={pillar.id} className={`h-pillar h-pillar--phone-${pillar.phoneSide}${flip ? ' h-pillar--flip' : ''}`}>
       <div className="h-pillar-media">
         <div data-reveal="clip" className="h-pillar-photo-wrap">
           <Photo id={pillar.photo} parallax className="h-pillar-photo" />

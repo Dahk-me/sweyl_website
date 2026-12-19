@@ -160,6 +160,13 @@ Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
   mineurs reconnaissables avec l'accord écrit des parents ; jamais de visage généré par IA à côté
   d'une vraie citation (`marketing/regles/verite-produit.md`). Texte alternatif dans
   `photos.<id>` des fichiers de langue.
+- **Arrondis et captures** (*Ismail, 19/12/2026*) : toute photo encadrée prend l'arrondi
+  `--photo-radius` (`--photo-radius-sm` pour les petites tuiles du collage), défini une fois dans
+  `src/styles/shared.css` ; les photos plein cadre n'en ont pas. Une capture iPhone se pose
+  **détourée**, jamais dans un rectangle de fond. Sur téléphone, la photo d'un temps fort prend les
+  quatre cinquièmes de la largeur et l'iPhone le cinquième restant, quitte à déborder de l'écran ;
+  son côté se choisit photo par photo (`phoneSide` de `PILLARS`, `src/home/copy.js`) pour ne pas
+  couvrir la scène.
 - **Stores** : les badges App Store et Google Play (`src/components/StoreBadges.jsx`) lisent leurs
   liens dans `src/lib/stores.js`. Lien `null` = badge atténué et « Bientôt disponible » ; le jour de
   la sortie, coller les deux liens suffit. Un QR code (`qr`) ne s'affiche que s'il est renseigné, et

@@ -118,10 +118,10 @@ html.h-menu-lock { overflow: hidden; }
 .h-collage:hover .h-collage-track { animation-play-state: paused; }
 @keyframes collageUp { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 8px)); } }
 @keyframes collageDown { from { transform: translateY(calc(-50% - 8px)); } to { transform: translateY(0); } }
-.h-collage-tile { flex-shrink: 0; border-radius: 6px; aspect-ratio: 3 / 4; }
-.h-collage-tile--shot { position: relative; overflow: hidden; background: #1a1a1a; }
-.h-collage-tile--shot { display: grid; place-items: center; }
-.h-collage-tile--shot .h-phone { width: 62%; height: auto; }
+.h-collage-tile { flex-shrink: 0; border-radius: var(--photo-radius-sm); aspect-ratio: 3 / 4; }
+/* Une capture se pose détourée, sans fond : seul l'iPhone se détache de la photo du hero. */
+.h-collage-tile--shot { position: relative; display: grid; place-items: center; background: none; }
+.h-collage-tile--shot .h-phone { height: 100%; width: auto; filter: drop-shadow(0 18px 30px rgba(0,0,0,0.55)); }
 
 /* Sur téléphone, une seule colonne du collage devient une bande qui défile de droite à gauche,
    au-dessus du titre. */
@@ -148,7 +148,7 @@ html.h-menu-lock { overflow: hidden; }
 /* ── Le problème ── */
 .h-problem { background: var(--bg-2); }
 .h-problem-grid { display: grid; gap: 48px; }
-.h-problem-photo { border-radius: 6px; }
+.h-problem-photo { border-radius: var(--photo-radius); }
 .h-pains { border-top: 1px solid var(--line-2); }
 .h-pain { padding: 26px 0; border-bottom: 1px solid var(--line-2); }
 .h-pain-title { font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--fg); }
@@ -163,13 +163,25 @@ html.h-menu-lock { overflow: hidden; }
 .h-season-legend { margin-top: 12px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); }
 
 /* ── Les cinq temps forts ── */
+.h-pillars { overflow-x: clip; }
 .h-pillar-list { display: flex; flex-direction: column; gap: 104px; }
 .h-pillar { display: grid; gap: 36px; scroll-margin-top: calc(var(--h-header-h) + 24px); }
 .h-pillar-media { position: relative; padding-bottom: 18%; }
-.h-pillar-photo-wrap { border-radius: 6px; overflow: hidden; }
+.h-pillar-photo-wrap { border-radius: var(--photo-radius); overflow: hidden; }
 .h-pillar-phone { position: absolute; right: 6%; bottom: 0; width: 34%; max-width: 230px; }
 .h-pillar-phone .h-phone { width: 100%; height: auto; filter: drop-shadow(0 24px 40px rgba(0,0,0,0.45)); }
 [data-theme="light"] .h-pillar-phone .h-phone { filter: drop-shadow(0 20px 36px rgba(15,20,28,0.22)); }
+/* Sur téléphone, la photo prend les quatre cinquièmes de la largeur et l'iPhone se pose sur le
+   cinquième restant, quitte à déborder un peu de l'écran : il ne cache plus la scène. Le côté de
+   l'iPhone se règle par temps fort (phoneSide dans copy.js). */
+@media (max-width: 768px) {
+  .h-pillar-media { padding-bottom: 14%; }
+  .h-pillar-photo-wrap .h-pillar-photo { aspect-ratio: 4 / 3 !important; }
+  .h-pillar--phone-left .h-pillar-photo-wrap { margin-left: 20%; }
+  .h-pillar--phone-right .h-pillar-photo-wrap { margin-right: 20%; }
+  .h-pillar--phone-left .h-pillar-phone { right: auto; left: -9%; width: 34%; }
+  .h-pillar--phone-right .h-pillar-phone { right: -9%; left: auto; width: 34%; }
+}
 .h-pillar-copy { max-width: 560px; }
 .h-pillar-copy .eyebrow { font-size: 11px; margin-bottom: 16px; }
 .h-pillar-title { font-size: clamp(42px, 12vw, 64px); line-height: 1; color: var(--fg); }
@@ -239,7 +251,7 @@ html.h-menu-lock { overflow: hidden; }
 /* ── Le récit ── */
 .h-story { background: var(--bg); }
 .h-story-grid { display: grid; gap: 44px; }
-.h-story-media { border-radius: 6px; overflow: hidden; }
+.h-story-media { border-radius: var(--photo-radius); overflow: hidden; }
 .h-story-text { margin-top: 20px; font-size: 18px; line-height: 1.6; color: var(--fg-2); max-width: 30em; }
 .h-story-copy .eyebrow { font-size: 11px; margin-bottom: 18px; }
 .h-story-sign { margin-top: 32px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--primary); }
