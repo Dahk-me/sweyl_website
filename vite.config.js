@@ -9,6 +9,9 @@ export default defineConfig({
   // En local, la page /cgu lit l'API qui tourne sur le poste (TERMS_API_PATH, src/legal/documents.js) ;
   // en production, c'est la réécriture de vercel.json.
   server: {
+    // Fixed port, away from gts-ui-react (5173) and its service worker; fail rather than drift.
+    port: 5180,
+    strictPort: true,
     proxy: {
       '/legal-api/terms/current': {
         target: 'https://localhost:7125',
