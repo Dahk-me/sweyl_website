@@ -86,7 +86,10 @@ Doctrine.
 - les cartes « petite icône dans un carré arrondi + titre + texte » en grille de 3 ou 4, la forme
   la plus reconnaissable des pages générées (constat d'Ismail sur la refonte, 24/10/2026) ;
 - la numérotation décorative (01 / 02 / 03, UN / DEUX), y compris en chiffres détourés ;
-- les halos flous, le grain, le texte lumineux, les lueurs derrière un téléphone ou un bloc ;
+- le grain, le texte lumineux, les lueurs derrière un téléphone ou un bloc ; **seule exception**, le
+  halo orange de fond de section (*Ismail, 21/12/2026*, « les écrans sont trop ternes tout noirs ou
+  tout blancs ») : une grande tache diffuse qui dérive lentement sous le contenu, comme sur Hudl,
+  définie une fois dans `src/styles/shared.css`, jamais accrochée à un élément ;
 - les compteurs qui montent, les points qui clignotent hors du vrai direct, les pastilles
   « badge » à point pulsé ;
 - le guillemet géant décoratif et les avatars à initiales inventés ;
@@ -168,13 +171,13 @@ Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
   quatre cinquièmes de la largeur et l'iPhone le cinquième restant, à quelques pixels du bord de
   l'écran (jamais collé ni coupé, *Ismail, 21/12/2026*) ;
   son côté se choisit photo par photo (`phoneSide` de `PILLARS`, `src/home/copy.js`) pour ne pas
-  couvrir la scène.
+  couvrir la scène, et **vaut aussi sur ordinateur** : seul le côté de la photo y alterne.
 - **Tailles et rythme** (*Ismail, 21/12/2026*, « les polices sont bien trop grosses, chaque section
   n'est pas vraiment séparée de l'autre », sur le modèle de Hudl) : des titres de section autour de
   36 px sur téléphone et 48 à 58 px sur ordinateur, le hero et les grands appels jusqu'à 88 px, un
-  texte courant de 15 à 18 px. **Chaque section et chaque temps fort tient au moins un écran**
-  (`min-height: 100svh`), contenu centré dans la hauteur, un filet fin en tête : c'est l'espace qui
-  sépare et hiérarchise, pas la taille des lettres. Vaut pour les deux sites.
+  texte courant de 15 à 18 px. Un filet fin en tête de chaque section et un espace modéré : c'est
+  l'espace qui sépare et hiérarchise, pas la taille des lettres. **Pas de hauteur d'écran imposée**
+  aux sections (essayée et retirée le 21/12/2026 : elle creusait des vides). Vaut pour les deux sites.
 - **Stores** : les badges App Store et Google Play (`src/components/StoreBadges.jsx`) lisent leurs
   liens dans `src/lib/stores.js`. Lien `null` = badge atténué et « Bientôt disponible » ; le jour de
   la sortie, coller les deux liens suffit. Un QR code (`qr`) ne s'affiche que s'il est renseigné, et

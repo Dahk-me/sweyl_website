@@ -1,6 +1,7 @@
 /* ── Briques partagées par sweyl.com et pro.sweyl.com (refonte du 17/12/2026) ──
    Photos, badges des stores, apparitions au défilement, titres qui montent ligne à ligne.
-   Importé en tête de index.css. Aucun halo, aucun grain, aucune lueur (CLAUDE.md du site). */
+   Importé en tête de index.css. Ni grain ni lueur ; un seul halo permis, celui du fond de section
+   défini en bas de cette feuille (CLAUDE.md du site). */
 
 /* ── Photo (Photo.jsx) ──
    Un seul arrondi pour toutes les photos encadrées des deux sites (19/12/2026, demande d'Ismail) ;
@@ -77,3 +78,45 @@ a.store-badge:hover { transform: translateY(-1px); border-color: rgba(255,255,25
 .store-qr figcaption { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); }
 .store-qr-hint { flex-basis: 100%; font-size: 13px; color: var(--fg-3); }
 @media (max-width: 768px) { .store-qr { display: none; } }
+
+/* ── Halo orange en fond (*Ismail, 21/12/2026*) ──
+   « Les écrans sont trop ternes quand ils sont tout noirs ou tout blancs » : une grande tache
+   orange très diffuse, posée sous le contenu de la section, qui dérive lentement, comme sur Hudl.
+   Elle reste un fond de section : jamais une lueur derrière un téléphone ou un bloc. La position
+   se règle par section avec --glow-x et --glow-y. */
+.h-statement, .h-problem, .h-pillar, .h-how, .h-proof, .h-story, .h-pro, .h-faq-section, .pro-sec {
+  isolation: isolate;
+}
+.h-statement, .h-problem, .h-how, .h-proof, .h-story, .h-pro, .h-faq-section, .pro-sec { overflow: clip; }
+.h-statement::before, .h-problem::before, .h-pillar::before, .h-how::before, .h-proof::before,
+.h-story::before, .h-pro::before, .h-faq-section::before, .pro-sec::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  width: min(1100px, 130vw); aspect-ratio: 1; border-radius: 50%;
+  left: var(--glow-x, 60%); top: var(--glow-y, 10%);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) var(--glow-strength, 20%), transparent), transparent);
+  animation: glowDrift 22s ease-in-out infinite alternate;
+}
+.h-force-light::before { --glow-strength: 13%; }
+[data-theme="light"] :is(.h-statement, .h-problem, .h-pillar, .h-how, .h-story, .h-faq-section, .pro-sec)::before { --glow-strength: 12%; }
+.h-statement { --glow-x: 85%; --glow-y: 20%; }
+.h-problem { --glow-x: 10%; --glow-y: 70%; }
+.h-pillar { --glow-x: 80%; --glow-y: 50%; }
+.h-pillar:nth-child(even) { --glow-x: 20%; }
+.h-pillar:nth-child(even)::before { animation-direction: alternate-reverse; }
+.h-how { --glow-x: 50%; --glow-y: 100%; }
+.h-proof { --glow-x: 90%; --glow-y: 0%; }
+.h-story { --glow-x: 15%; --glow-y: 40%; }
+.h-pro { --glow-x: 85%; --glow-y: 60%; }
+.h-faq-section { --glow-x: 5%; --glow-y: 20%; }
+.pro-sec { --glow-x: 85%; --glow-y: 30%; }
+.pro-sec:nth-of-type(even) { --glow-x: 15%; --glow-y: 70%; }
+@keyframes glowDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-6%, 5%) scale(1.12); }
+  100% { transform: translate(5%, -4%) scale(0.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h-statement::before, .h-problem::before, .h-pillar::before, .h-how::before, .h-proof::before,
+  .h-story::before, .h-pro::before, .h-faq-section::before, .pro-sec::before { animation: none; }
+}

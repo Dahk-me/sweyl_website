@@ -3,7 +3,7 @@
    sections qui alternent le sombre et le clair, apparitions au défilement. Mobile d'abord : les
    règles de base valent pour le téléphone, (min-width: 769px) adapte à la tablette et à
    l'ordinateur, (min-width: 1100px) au grand écran. Préfixe .h- : pro.sweyl.com ne charge pas
-   cette feuille. Couleurs : jetons de index.css. Ni carte à icône, ni halo, ni numéro décoratif
+   cette feuille. Couleurs : jetons de index.css. Ni carte à icône, ni lueur, ni numéro décoratif
    (CLAUDE.md, « Ne jamais avoir l'air fait par une IA »). */
 
 :root { --h-bad: #ff5d52; --h-header-h: 64px; }
@@ -26,11 +26,10 @@ html.h-menu-lock { overflow: hidden; }
 }
 
 .h-wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px; }
-/* Chaque section tient au moins un écran entier, son contenu centré dans la hauteur, et un filet la
-   sépare de la précédente (*Ismail, 21/12/2026* : « chaque section n'est pas vraiment séparée de
-   l'autre »). L'espace fait la hiérarchie, pas la taille des lettres. */
-.h-section, .h-statement, .h-app, .h-final { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-.h-section { position: relative; padding: 112px 0; background: var(--bg); border-top: 1px solid var(--line); }
+/* Un filet fin sépare chaque section de la précédente, et l'espace fait la hiérarchie, pas la
+   taille des lettres (*Ismail, 21/12/2026*). Pas de hauteur d'écran imposée : retirée le même jour,
+   elle creusait des vides. */
+.h-section { position: relative; padding: 104px 0; background: var(--bg); border-top: 1px solid var(--line); }
 
 /* ── En-têtes de section ── */
 .h-head { max-width: 760px; margin-bottom: 56px; }
@@ -131,7 +130,7 @@ html.h-menu-lock { overflow: hidden; }
 @keyframes collageLeft { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 5px)); } }
 
 /* ── Manifeste et chiffres ── */
-.h-statement { background: var(--bg); padding: 112px 0 96px; }
+.h-statement { position: relative; background: var(--bg); padding: 112px 0 96px; }
 .h-statement-text { font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(22px, 6vw, 27px); line-height: 1.3; letter-spacing: -0.015em; max-width: 30em; }
 .h-statement-text span { color: color-mix(in srgb, var(--fg) 18%, transparent); transition: color 0.35s; }
 .h-statement-text span.is-lit { color: var(--fg); }
@@ -160,9 +159,8 @@ html.h-menu-lock { overflow: hidden; }
 
 /* ── Les cinq temps forts ── */
 .h-pillars { overflow-x: clip; }
-.h-pillar-list { display: flex; flex-direction: column; }
-/* Un temps fort = un écran entier, comme une section. */
-.h-pillar { display: grid; gap: 40px; align-content: center; min-height: 100svh; padding: 64px 0; scroll-margin-top: 0; }
+.h-pillar-list { display: flex; flex-direction: column; gap: 112px; }
+.h-pillar { position: relative; display: grid; gap: 40px; scroll-margin-top: calc(var(--h-header-h) + 32px); }
 .h-pillar-media { position: relative; padding-bottom: 18%; }
 .h-pillar-photo-wrap { border-radius: var(--photo-radius); overflow: hidden; }
 .h-pillar-phone { position: absolute; right: 6%; bottom: 0; width: 34%; max-width: 230px; }
@@ -227,7 +225,7 @@ html.h-menu-lock { overflow: hidden; }
 .h-marquee-partner { height: 32px; width: auto; margin: 0 32px; object-fit: contain; opacity: 0.85; user-select: none; }
 
 /* ── L'app à installer, sur orange plein ── */
-.h-app { position: relative; overflow: hidden; background: var(--primary); color: #fff; padding: 112px 0 0; justify-content: flex-end; }
+.h-app { position: relative; overflow: hidden; background: var(--primary); color: #fff; padding: 104px 0 0; }
 .h-app-grid { display: grid; gap: 32px; }
 .h-app .eyebrow.h-app-eyebrow { color: rgba(255,255,255,0.85); font-size: 11px; margin-bottom: 18px; }
 .h-app-title { font-size: clamp(40px, 11.4vw, 52px); line-height: 0.96; color: #fff; }
@@ -276,7 +274,7 @@ html.h-menu-lock { overflow: hidden; }
 .h-faq-a p { padding: 0 0 24px; font-size: 15px; line-height: 1.6; color: var(--fg-2); max-width: 40em; }
 
 /* ── L'appel final, sur une photo d'équipe ── */
-.h-final { position: relative; overflow: hidden; background: #0a0a0a; padding: 112px 0 96px; border-top: 1px solid var(--line); }
+.h-final { position: relative; overflow: hidden; background: #0a0a0a; padding: 112px 0 104px; border-top: 1px solid var(--line); }
 .h-final-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(10,10,10,0.82) 0%, rgba(10,10,10,0.7) 50%, rgba(10,10,10,0.92) 100%); }
 .h-final-grid { position: relative; z-index: 2; display: grid; gap: 48px; }
 .h-final-copy .eyebrow { font-size: 11px; margin-bottom: 18px; }
@@ -347,7 +345,7 @@ html.h-menu-lock { overflow: hidden; }
 @media (min-width: 769px) {
   :root { --h-header-h: 76px; }
   .h-wrap { padding: 0 40px; }
-  .h-section { padding: 144px 0; }
+  .h-section { padding: 136px 0; }
   .h-head { margin-bottom: 88px; }
   .h-eyebrow, .h-hero .eyebrow, .h-pillar-copy .eyebrow, .h-app .eyebrow.h-app-eyebrow,
   .h-story-copy .eyebrow, .h-pro-copy .eyebrow, .h-final-copy .eyebrow { font-size: 12px; }
@@ -371,7 +369,7 @@ html.h-menu-lock { overflow: hidden; }
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
             mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
 
-  .h-statement { padding: 144px 0 112px; }
+  .h-statement { padding: 152px 0 120px; }
   .h-statement-text { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.25; }
   .h-stats { grid-template-columns: repeat(4, 1fr); margin-top: 128px; }
   .h-stat { padding: 32px 0 0 28px; border-left: 1px solid var(--line-2); }
@@ -386,11 +384,15 @@ html.h-menu-lock { overflow: hidden; }
   .h-pain-text { font-size: 16px; }
   .h-problem-transition { font-size: clamp(38px, 3.4vw, 52px); }
 
-  .h-pillar { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; gap: 96px; padding: 96px 0; }
+  .h-pillar-list { gap: 160px; }
+  .h-pillar { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; gap: 96px; }
   .h-pillar--flip .h-pillar-media { order: 2; }
   .h-pillar-media { padding-bottom: 10%; }
-  .h-pillar-phone { width: 30%; right: -4%; }
-  .h-pillar--flip .h-pillar-phone { right: auto; left: -4%; }
+  /* L'iPhone garde sur ordinateur le côté choisi pour le téléphone (phoneSide), seul le côté de la
+     photo alterne (*Ismail, 21/12/2026*). */
+  .h-pillar-phone { width: 30%; }
+  .h-pillar--phone-left .h-pillar-phone { left: -4%; right: auto; }
+  .h-pillar--phone-right .h-pillar-phone { right: -4%; left: auto; }
   .h-pillar-title { font-size: clamp(40px, 3.4vw, 54px); }
   .h-pillar-sub { font-size: 18px; }
   .h-pillar-detail { font-size: 15.5px; }
