@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { IconArrow } from '../../components/Icons'
 import { appUrl, clubSignupUrl } from '../../lib/siteUrls'
 import { CTA } from '../copy'
-import { ANALYTICS_ATTR } from '../../lib/analytics'
+import { ANALYTICS_ATTR } from '../../lib/usage'
 
 /**
  * L'appel à l'action de sweyl.com, toujours suivi de sa phrase de réassurance. Par défaut « Créer

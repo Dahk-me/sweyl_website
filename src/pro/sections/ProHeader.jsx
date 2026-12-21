@@ -7,7 +7,7 @@ import SiteSwitch from '../../components/SiteSwitch'
 import { mainSiteUrl } from '../../lib/siteUrls'
 import LanguageSwitch from '../../components/LanguageSwitch'
 import { DEMO_ANCHOR } from '../copy'
-import { ANALYTICS_ATTR } from '../../lib/analytics'
+import { ANALYTICS_ATTR } from '../../lib/usage'
 
 // Le logo du site, puis la marque Pro dans son cadre.
 export function ProBrand() {

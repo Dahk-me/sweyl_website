@@ -5,7 +5,7 @@ import RevealTitle from '../../components/RevealTitle'
 import SweylProMark from '../../components/SweylProMark'
 import { proUrl } from '../../lib/siteUrls'
 import { ANCHORS } from '../copy'
-import { ANALYTICS_ATTR } from '../../lib/analytics'
+import { ANALYTICS_ATTR } from '../../lib/usage'
 
 /**
  * Le passage vers l'offre Pro, pour les équipes de PN à N1 : la marque, une accroche, et la vraie

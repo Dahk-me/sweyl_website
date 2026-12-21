@@ -74,7 +74,10 @@ html.h-menu-lock { overflow: hidden; }
 .h-header .site-switch { color: inherit; }
 .h-header-burger { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; }
 
-.h-menu { position: fixed; top: var(--h-header-h); left: 0; right: 0; bottom: 0; background: var(--bg); color: var(--fg); padding: 28px 20px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+/* The open header carries a backdrop-filter, which makes it the containing block of this fixed
+   panel: `bottom: 0` then stopped at the header's own bottom and collapsed the menu. Height is
+   therefore its content, capped at 75% of the viewport, and the panel scrolls beyond that. */
+.h-menu { position: fixed; top: var(--h-header-h); left: 0; right: 0; max-height: 75vh; max-height: 75dvh; background: var(--bg); color: var(--fg); padding: 28px 20px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--line); box-shadow: 0 24px 48px rgba(0,0,0,0.35); }
 .h-menu[hidden] { display: none; }
 .h-menu-nav { display: flex; flex-direction: column; }
 .h-menu-nav a { font-size: 34px; line-height: 1.05; padding: 8px 0; border-bottom: 1px solid var(--line); animation: menuIn 0.5s cubic-bezier(.2,.8,.2,1) both; }
@@ -83,7 +86,8 @@ html.h-menu-lock { overflow: hidden; }
 .h-menu-foot { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
 .h-menu-foot .btn-primary, .h-menu-foot .btn-ghost { justify-content: center; padding: 16px; font-size: 15px; }
 .h-menu-prefs { display: flex; gap: 10px; margin-top: 8px; }
-.h-menu-prefs .h-header-theme { display: inline-flex; color: var(--fg); }
+/* The header hides its own language and theme buttons on mobile; the menu shows its copies. */
+.h-menu-prefs .h-header-theme, .h-menu-prefs .lang-switch { display: inline-flex; color: var(--fg); }
 @keyframes menuIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* ── Hero ── */

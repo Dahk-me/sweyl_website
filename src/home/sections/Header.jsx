@@ -7,13 +7,14 @@ import LanguageSwitch from '../../components/LanguageSwitch'
 import SiteSwitch from '../../components/SiteSwitch'
 import { appUrl, clubSignupUrl, proUrl } from '../../lib/siteUrls'
 import { ANCHORS, NAV } from '../copy'
-import { ANALYTICS_ATTR } from '../../lib/analytics'
+import { ANALYTICS_ATTR } from '../../lib/usage'
 
 /**
  * Le header, collé en haut tout au long de la page (refonte du 17/12/2026). Transparent sur la
  * photo du hero, il prend un fond dès qu'on défile. Sur ordinateur, il porte le menu par profil et
  * « Créer mon club » : le bouton reste à portée de main sans barre du bas. Sur téléphone, le logo,
- * le passage vers le Pro et un menu plein écran ; « Créer mon club » vit dans la barre du bas.
+ * le passage vers le Pro et un menu déroulant (75 % de l'écran au plus, fermé par un toucher
+ * en dehors ou Échap) ; « Créer mon club » vit dans la barre du bas.
  */
 const MenuIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -26,6 +27,7 @@ export default function Header() {
   const { t } = useTranslation(['home', 'common'])
   const [scrolled, setScrolled] = React.useState(false)
   const [open, setOpen] = React.useState(false)
+  const headerRef = React.useRef(null)
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -38,14 +40,27 @@ export default function Header() {
     document.documentElement.classList.toggle('h-menu-lock', open)
     if (!open) return undefined
     const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    // A tap below the menu closes it, and goes no further: it must not also follow a link of the
+    // page underneath. Captured on the document because the open header carries a backdrop-filter,
+    // which would confine a fixed backdrop to the header itself.
+    const onOutside = e => {
+      if (headerRef.current?.contains(e.target)) return
+      e.preventDefault()
+      e.stopPropagation()
+      setOpen(false)
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    document.addEventListener('click', onOutside, true)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('click', onOutside, true)
+    }
   }, [open])
 
   const themeLabel = t(theme === 'dark' ? 'common:theme.light' : 'common:theme.dark')
 
   return (
-    <header className={`h-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
+    <header ref={headerRef} className={`h-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
       <div className="h-header-bar">
         <a href={`#${ANCHORS.top}`} className="h-header-brand" aria-label="SWEYL" onClick={() => setOpen(false)}>
           <img src={logoSvg} alt="" />

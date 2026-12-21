@@ -145,7 +145,8 @@ Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
   thème, « SWEYL PRO » et **« Créer mon club »**. ⚠️ Ce bouton dans le header **renverse la règle du
   24/10/2026** (« le header n'a pas de bouton d'appel à l'action ») : la refonte du 17/12/2026 suit
   les sites du sport, où le bouton reste à portée de main ; *à confirmer par Ismail*. Sur téléphone
-  et tablette étroite, le logo, « SWEYL PRO » et un menu plein écran ; « Créer mon club » vit alors
+  et tablette étroite, le logo, « SWEYL PRO » et un menu déroulant
+  (sa hauteur, 75 % de l'écran au plus, fermé par un toucher en dehors, *Ismail, 21/12/2026*) ; « Créer mon club » vit alors
   dans la barre du bas (`StickyCta`), qui ne s'affiche plus que sous 769 px.
 - **Invitation de sortie sur ordinateur** (`ExitIntent`), une fois par session, jamais avant huit
   secondes de lecture ni quand le formulaire est à l'écran ; elle mène à l'inscription.
@@ -192,9 +193,20 @@ Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
   pour ne pas couper les accents des capitales). Les photos marquées `parallax` glissent au
   défilement en CSS seul (`animation-timeline: view()`). Tout se fige en mouvement réduit.
 - **Mesure d'audience** : PostHog (UE), dans un **projet distinct de celui de l'application**,
-  chargé seulement si `VITE_POSTHOG_SITE_KEY` existe (`src/lib/analytics.js`). Sans cookie ni
+  chargé seulement si `VITE_POSTHOG_SITE_KEY` existe (`src/lib/usage.js`). Sans cookie ni
   stockage, sans enregistrement de session. Un bouton qui compte porte un `data-attr` tiré de
   `ANALYTICS_ATTR` ; jamais un champ du formulaire n'est envoyé. Mise en place : `docs/POSTHOG-SITE.md`.
+  ⚠️ **Aucun fichier source ne s'appelle `analytics`, `tracking`, `posthog` ni `pixel`** (21/12/2026).
+  En développement, Vite sert chaque module à son propre chemin, et un bloqueur de contenu refuse
+  `/src/lib/analytics.js` : l'import échoue et toute la page reste blanche, sans erreur dans le code.
+  Le module s'appelle donc `usage.js`, comme `lib/usage/` dans gts-ui-react.
+  ⛔ **PostHog se joint par le relais `/relais` du site, jamais par son domaine** (`src/lib/relay.js`,
+  repris de gts-ui-react le 21/12/2026) : les bloqueurs refusent `eu.i.posthog.com` et un fichier
+  nommé `posthog-recorder`, jamais un chemin neutre de notre domaine. `vercel.json` réécrit le
+  relais en production (avant le repli sur `index.html`), le proxy de `vite.config.js` en local, et
+  `middleware.js` l'exclut pour que `pro.sweyl.com` ne le réécrive pas en `pro.html`. Les fichiers
+  découpés au nom visé prennent le nom neutre `part-` (`chunkFileNameFor`). `tests/relay.test.js`
+  tient les trois endroits alignés et refuse un fichier de `src/` au nom bloqué.
 - **Toujours sombre, toujours clair** : `.h-force-dark` / `.pro-force-dark` (texte posé sur une
   photo) et `.h-force-light` (la preuve) redéclarent les jetons de couleur, quel que soit le thème.
 
