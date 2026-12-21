@@ -11,7 +11,9 @@ export const PRO_HOST = 'pro.sweyl.com'
 
 export const config = {
   // _vercel/ porte le script et les envois de Vercel Analytics : les réécrire les casserait.
-  matcher: ['/((?!assets/|api/|_vercel/|pro\\.html).*)'],
+  // relais/ porte la mesure d'audience (src/lib/relay.js) : sur pro.sweyl.com, la réécrire en
+  // pro.html couperait la mesure de la page Pro.
+  matcher: ['/((?!assets/|api/|_vercel/|relais/|pro\\.html).*)'],
 }
 
 export default function middleware(request) {

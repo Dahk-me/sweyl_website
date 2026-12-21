@@ -8,6 +8,8 @@
  *   visite est anonyme, aucun bandeau de consentement n'est nécessaire. On compte les pages vues,
  *   les clics (autocapture, repérés par leur `data-attr`, voir `ANALYTICS_ATTR`) et les demandes de
  *   démo envoyées, jamais le contenu des champs.
+ * - Les envois passent par le relais `/relais` du site (`relay.js`), jamais par le domaine de
+ *   PostHog, que les bloqueurs de contenu refusent.
  * - Chaque événement porte `site` (`home` ou `pro`) : un seul projet pour sweyl.com et pro.sweyl.com.
  */
 export const ANALYTICS_SITE = { home: 'home', pro: 'pro' }
@@ -26,8 +28,9 @@ export const ANALYTICS_ATTR = {
 /** Les événements envoyés à la main. */
 export const ANALYTICS_EVENT = { leadSubmitted: 'lead_submitted' }
 
+import { RELAY_PATH } from './relay.js'
+
 const KEY = import.meta.env.VITE_POSTHOG_SITE_KEY
-const HOST = 'https://eu.i.posthog.com'
 
 let client = null
 const pending = []
@@ -36,7 +39,9 @@ export function initAnalytics(site) {
   if (!KEY || typeof window === 'undefined') return
   import('posthog-js').then(({ default: posthog }) => {
     posthog.init(KEY, {
-      api_host: HOST,
+      // Par le relais de notre domaine (relay.js) : le domaine de PostHog est bloqué.
+      api_host: RELAY_PATH,
+      ui_host: 'https://eu.posthog.com',
       persistence: 'memory',
       person_profiles: 'identified_only',
       disable_session_recording: true,

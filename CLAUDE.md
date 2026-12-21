@@ -199,6 +199,13 @@ Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
   En développement, Vite sert chaque module à son propre chemin, et un bloqueur de contenu refuse
   `/src/lib/analytics.js` : l'import échoue et toute la page reste blanche, sans erreur dans le code.
   Le module s'appelle donc `usage.js`, comme `lib/usage/` dans gts-ui-react.
+  ⛔ **PostHog se joint par le relais `/relais` du site, jamais par son domaine** (`src/lib/relay.js`,
+  repris de gts-ui-react le 21/12/2026) : les bloqueurs refusent `eu.i.posthog.com` et un fichier
+  nommé `posthog-recorder`, jamais un chemin neutre de notre domaine. `vercel.json` réécrit le
+  relais en production (avant le repli sur `index.html`), le proxy de `vite.config.js` en local, et
+  `middleware.js` l'exclut pour que `pro.sweyl.com` ne le réécrive pas en `pro.html`. Les fichiers
+  découpés au nom visé prennent le nom neutre `part-` (`chunkFileNameFor`). `tests/relay.test.js`
+  tient les trois endroits alignés et refuse un fichier de `src/` au nom bloqué.
 - **Toujours sombre, toujours clair** : `.h-force-dark` / `.pro-force-dark` (texte posé sur une
   photo) et `.h-force-light` (la preuve) redéclarent les jetons de couleur, quel que soit le thème.
 

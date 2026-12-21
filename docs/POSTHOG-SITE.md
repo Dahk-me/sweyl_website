@@ -17,6 +17,9 @@
 - **Sans cookie ni stockage** (`persistence: 'memory'`) et **sans enregistrement de session** : pas de
   bandeau de consentement à prévoir.
 
+- Les envois passent par le **relais `/relais` du site** (`src/lib/relay.js`, réécrit par `vercel.json`),
+  jamais par `eu.i.posthog.com` que les bloqueurs de contenu refusent. Rien à configurer côté PostHog.
+
 ## Les gestes, dans l'ordre
 
 1. Dans PostHog (région UE), menu de l'organisation en haut à gauche : **New project**, nom `Sweyl site`.

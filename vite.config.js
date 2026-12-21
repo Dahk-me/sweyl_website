@@ -1,6 +1,7 @@
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { RELAY_PATH, RELAY_TARGETS, chunkFileNameFor } from './src/lib/relay.js'
 
 // Deux entrées : le site (index.html) et l'offre Pro (pro.html, servie sur pro.sweyl.com
 // par middleware.js). Chacune porte ses propres balises d'aperçu de lien.
@@ -13,6 +14,17 @@ export default defineConfig({
     port: 5180,
     strictPort: true,
     proxy: {
+      // Le relais de la mesure d'audience, comme vercel.json en production (src/lib/relay.js).
+      [`${RELAY_PATH}/static`]: {
+        target: RELAY_TARGETS.assets,
+        changeOrigin: true,
+        rewrite: path => path.slice(RELAY_PATH.length),
+      },
+      [RELAY_PATH]: {
+        target: RELAY_TARGETS.api,
+        changeOrigin: true,
+        rewrite: path => path.slice(RELAY_PATH.length),
+      },
       '/legal-api/terms/current': {
         target: 'https://localhost:7125',
         changeOrigin: true,
@@ -28,6 +40,8 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         pro: resolve(import.meta.dirname, 'pro.html'),
       },
+      // Aucun fichier sous un nom que les bloqueurs refusent (src/lib/relay.js).
+      output: { chunkFileNames: chunk => chunkFileNameFor(chunk.name) },
     },
   },
 })
