@@ -8,7 +8,7 @@ import { PUBLISHED_LEGAL_DOCUMENTS } from '../../legal/documents'
 export default function ProFooter() {
   const { t } = useTranslation(['pro', 'common'])
   return (
-    <footer className="pro-footer">
+    <footer className="pro-footer pro-force-dark">
       <div className="pro-in">
         <div className="pro-footer-grid">
           <div>
@@ -27,6 +27,7 @@ export default function ProFooter() {
             ))}
           </div>
         </div>
+        <p className="pro-footer-word" aria-hidden="true">SWEYL <span>PRO</span></p>
         <div className="pro-footer-bottom">
           <span>© 2026 SWEYL</span>
           <span>{t('common:madeIn')}</span>

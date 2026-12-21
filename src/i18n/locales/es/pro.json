@@ -21,7 +21,7 @@
   },
   "sections": {
     "scouting": {
-      "eyebrow": "01 · El scouting · Antes del partido",
+      "eyebrow": "El scouting · Antes del partido",
       "title": "El juego del rival. *Sus emparejamientos.*",
       "sub": "Los sistemas, las defensas y los jugadores del rival, en una ficha que crece temporada tras temporada. Usted fija los emparejamientos y publica: cada uno de sus jugadores sabe a quién defiende, y puede estudiarlo con calma.",
       "spec": {
@@ -40,7 +40,7 @@
       }
     },
     "opponents": {
-      "eyebrow": "02 · Estadísticas del rival · Durante el partido",
+      "eyebrow": "Estadísticas del rival · Durante el partido",
       "title": "Cada rival tiene *su línea.*",
       "sub": "Los dorsales, los tiros y las pérdidas del rival, registrados en la misma pantalla que los suyos. Al sonar la bocina, sabe quién le ha hecho daño.",
       "spec": {
@@ -59,7 +59,7 @@
       }
     },
     "analysis": {
-      "eyebrow": "03 · Sus estadísticas · Después del partido",
+      "eyebrow": "Sus estadísticas · Después del partido",
       "title": "El partido, *explicado.*",
       "sub": "Las rachas, los parciales en blanco, el acierto de los dos equipos. Y cada tiro, en su sitio en la pista.",
       "spec": {
@@ -78,7 +78,7 @@
       }
     },
     "video": {
-      "eyebrow": "04 · El vídeo · Toda la semana",
+      "eyebrow": "El vídeo · Toda la semana",
       "title": "Cada acción *revive* su *instante.*",
       "sub": "Un clic en una estadística y la grabación se sitúa en ella. Registre desde el vídeo: cada acción nace sincronizada.",
       "spec": {
@@ -148,5 +148,14 @@
     "backTitle": "VOLVER",
     "back": "Sweyl para clubes",
     "contactTitle": "CONTACTO"
+  },
+  "band": {
+    "eyebrow": "La sala de vídeo",
+    "title": "Cada jugador revisa\n*sus jugadas.*"
+  },
+  "photos": {
+    "pro-hero": "Un equipo sénior reunido en el descanso, las estadísticas del partido en un móvil",
+    "pro-video": "Sesión de vídeo del cuerpo técnico frente a la grabación del partido",
+    "pro-lead": "Salto inicial de un partido de nivel nacional"
   }
 }

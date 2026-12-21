@@ -1,5 +1,6 @@
 import React from 'react'
 import { HONEYPOT_FIELD } from '../../lib/leadOptions'
+import { ANALYTICS_EVENT, track } from '../../lib/analytics'
 
 export const SUBMIT_LEAD_URL = '/api/submit-lead'
 
@@ -29,6 +30,8 @@ export function useLeadSubmit() {
       })
       if (!res.ok) throw new Error(await res.text())
       setSent(true)
+      // Ni nom, ni e-mail, ni club : seulement l'offre et le rôle choisis.
+      track(ANALYTICS_EVENT.leadSubmitted, { offer: payload.offer, role: payload.role, level: payload.level })
     } catch {
       setError(true)
     } finally {

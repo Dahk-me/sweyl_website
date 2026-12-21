@@ -4,12 +4,14 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useReveal } from '../hooks/useReveal'
 import Header from './sections/Header'
 import Hero from './sections/Hero'
+import Statement from './sections/Statement'
 import Problem from './sections/Problem'
-import Transformation from './sections/Transformation'
+import Pillars from './sections/Pillars'
 import HowItWorks from './sections/HowItWorks'
-import ForWho from './sections/ForWho'
 import Proof from './sections/Proof'
-import BeforeAfter from './sections/BeforeAfter'
+import AppBand from './sections/AppBand'
+import ProTeaser from './sections/ProTeaser'
+import Story from './sections/Story'
 import FAQ from './sections/FAQ'
 import Join from './sections/Join'
 import Footer from './sections/Footer'
@@ -19,9 +21,10 @@ import { clubSignupUrl } from '../lib/siteUrls'
 import './home.css'
 
 /**
- * sweyl.com, pensé pour convertir (brief du 23/10/2026) : créer le besoin, prouver la
- * transformation, lever les freins, une seule action, créer son club dans l'application.
- * L'ordre des sections est celui du brief.
+ * sweyl.com, refondu le 17/12/2026 sur le modèle des grands sites du sport : des photos de salle
+ * pour que chacun se reconnaisse, de vraies captures, de grands titres qui montent au défilement.
+ * L'ordre suit le parcours de la page : accrocher (hero, manifeste), faire dire « c'est mon
+ * problème », montrer chaque public, rassurer (3 gestes, preuve, récit, FAQ), convertir.
  */
 export default function HomePage() {
   const { t } = useTranslation()
@@ -33,12 +36,14 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
+        <Statement />
         <Problem />
-        <Transformation />
+        <Pillars />
         <HowItWorks />
-        <ForWho />
         <Proof />
-        <BeforeAfter />
+        <AppBand />
+        <Story />
+        <ProTeaser />
         <FAQ />
         <Join />
       </main>

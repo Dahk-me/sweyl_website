@@ -23,5 +23,12 @@
     "text": "This page doesn't exist. No big deal. The game goes on.",
     "back": "Back to home"
   },
-  "madeIn": "DESIGNED IN REIMS"
+  "madeIn": "DESIGNED IN REIMS",
+  "stores": {
+    "soon": "Coming soon",
+    "appStoreTop": "Download on the",
+    "googlePlayTop": "Get it on",
+    "qrAlt": "QR code to install Sweyl from {{store}}",
+    "qrHint": "Scan with your phone to install Sweyl."
+  }
 }

@@ -1,7 +1,8 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { IconArrow, IconCheck } from '../../components/Icons'
-import Accent from '../../components/Accent'
+import Photo from '../../components/Photo'
+import RevealTitle from '../../components/RevealTitle'
 import FormField from '../../components/lead/FormField'
 import ChipGroup from '../../components/lead/ChipGroup'
 import Honeypot from '../../components/lead/Honeypot'
@@ -12,9 +13,9 @@ import JoinButton from '../components/JoinButton'
 import { ANCHORS } from '../copy'
 
 /**
- * La décision. Le bouton principal crée le club dans l'application, seul et tout de suite. Le
- * formulaire reste à côté, en secours, pour qui préfère une démo avant de se lancer : l'équipe le
- * rappelle sous 24h (*Ismail, 24/10/2026*).
+ * La décision, sur une photo d'équipe plein cadre, toujours sombre. Le bouton principal crée le
+ * club dans l'application, seul et tout de suite. Le formulaire reste à côté, en secours, pour qui
+ * préfère une démo avant de se lancer : l'équipe le rappelle sous 24h (*Ismail, 24/10/2026*).
  */
 export default function Join() {
   const { t } = useTranslation()
@@ -28,14 +29,16 @@ export default function Join() {
   }
 
   return (
-    <section id={ANCHORS.join} className="h-final">
+    <section id={ANCHORS.join} className="h-final h-force-dark">
+      <Photo id="home-final" fill parallax className="h-final-photo" />
+      <div className="h-final-shade" aria-hidden="true" />
       <div className="h-wrap h-final-grid">
-        <div className="h-final-copy" data-reveal>
-          <p className="eyebrow h-season-tag">{t('cta.badge')}</p>
-          <h2 className="display h-final-title"><Accent text={t('join.title')} /></h2>
-          <p className="h-final-question">{t('join.question')}</p>
+        <div className="h-final-copy">
+          <p className="eyebrow" data-reveal>{t('join.eyebrow')}</p>
+          <RevealTitle className="display h-final-title" text={t('join.title')} />
+          <p className="h-final-question" data-reveal data-delay="1">{t('join.question')}</p>
           <p className="h-final-sub">{t('join.sub')}</p>
-          <JoinButton className="h-final-cta" />
+          <div data-reveal data-delay="2"><JoinButton className="h-final-cta" /></div>
           <p className="h-final-trust">{t('join.trust')}</p>
         </div>
 

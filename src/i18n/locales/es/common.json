@@ -23,5 +23,12 @@
     "text": "Esta página no existe. No pasa nada. El partido sigue.",
     "back": "Volver al inicio"
   },
-  "madeIn": "DISEÑADO EN REIMS"
+  "madeIn": "DISEÑADO EN REIMS",
+  "stores": {
+    "soon": "Muy pronto",
+    "appStoreTop": "Descárgalo en el",
+    "googlePlayTop": "Disponible en",
+    "qrAlt": "Código QR para instalar Sweyl desde {{store}}",
+    "qrHint": "Escanéalo con tu móvil para instalar Sweyl."
+  }
 }

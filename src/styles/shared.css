@@ -1,0 +1,120 @@
+/* ── Briques partagées par sweyl.com et pro.sweyl.com (refonte du 17/12/2026) ──
+   Photos, badges des stores, apparitions au défilement, titres qui montent ligne à ligne.
+   Importé en tête de index.css. Ni grain ni lueur ; un seul halo permis, celui du fond de section
+   défini en bas de cette feuille (CLAUDE.md du site). */
+
+/* ── Photo (Photo.jsx) ──
+   Un seul arrondi pour toutes les photos encadrées des deux sites (19/12/2026, demande d'Ismail) ;
+   les photos plein cadre (hero, bandeaux) n'en ont pas. */
+:root { --photo-radius: 22px; --photo-radius-sm: 14px; }
+/* Aucun fond d'attente : la photo apparaît en fondu une fois chargée, sans cadre vide avant elle. */
+.photo { position: relative; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.6s ease; }
+.photo img.is-loaded { opacity: 1; }
+.photo--fill { position: absolute; inset: 0; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .photo--parallax img {
+      animation: photoDrift linear both; animation-timeline: view();
+    }
+  }
+}
+@keyframes photoDrift {
+  from { transform: translateY(-5%) scale(1.12); }
+  to { transform: translateY(5%) scale(1.12); }
+}
+
+/* ── Apparitions (useReveal) ── */
+/* Une image se découvre en fondu pendant qu'elle se resserre, sans cache ni clip-path : un cache
+   peint de la couleur du fond laissait voir un cadre noir sur le halo (*Ismail, 21/12/2026*), et
+   Chrome compte le clip-path dans l'IntersectionObserver, qui ne verrait jamais l'élément entrer. */
+[data-reveal][data-reveal="clip"] { opacity: 0; transform: none; position: relative; overflow: hidden; transition: opacity 0.9s ease; }
+[data-reveal][data-reveal="clip"].in { opacity: 1; }
+[data-reveal="clip"] img { transform: scale(1.08); transition: transform 1.6s cubic-bezier(.2,.8,.2,1); }
+[data-reveal="clip"].in img { transform: scale(1); }
+[data-reveal][data-reveal="title"] { opacity: 1; transform: none; }
+[data-reveal][data-delay="1"] { transition-delay: 0.12s; }
+[data-reveal][data-delay="2"] { transition-delay: 0.24s; }
+[data-reveal][data-delay="3"] { transition-delay: 0.36s; }
+
+/* ── Titre qui monte ligne à ligne (RevealTitle) ── */
+.reveal-line { display: block; overflow: hidden; padding: 0.14em 0 0.04em; margin: -0.14em 0 -0.04em; }
+/* Le masque déborde vers le haut : les accents des capitales (É, À) dépassent la hauteur de ligne serrée de l’Anton. */
+.reveal-line-in { display: block; transform: translateY(105%); transition: transform 0.95s cubic-bezier(.2,.8,.2,1); }
+.reveal-title.in .reveal-line-in { transform: none; }
+.reveal-title--now .reveal-line-in { animation: revealLine 1s cubic-bezier(.2,.8,.2,1) both; transition: none; }
+@keyframes revealLine { from { transform: translateY(105%); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal="clip"] img, .reveal-line-in, .photo img {
+    transition: none !important; animation: none !important; transform: none !important; opacity: 1 !important;
+  }
+}
+
+/* ── Badges des stores (StoreBadges.jsx) ── */
+.store-badges-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.store-badge {
+  display: inline-flex; align-items: center; gap: 10px; min-width: 150px;
+  padding: 8px 16px 8px 12px; border-radius: 10px;
+  background: #000; color: #fff; border: 1px solid rgba(255,255,255,0.28);
+  transition: transform 0.2s, border-color 0.2s;
+}
+a.store-badge:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.6); }
+.store-badge.is-soon { opacity: 0.62; cursor: default; }
+.store-badge-text { display: flex; flex-direction: column; line-height: 1.05; text-align: left; }
+.store-badge-text small { font-size: 10px; font-weight: 500; letter-spacing: 0.02em; }
+.store-badge-text strong { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.store-badges--sm .store-badge { min-width: 0; padding: 6px 12px 6px 9px; border-radius: 8px; }
+.store-badges--sm .store-badge-text strong { font-size: 14px; }
+.store-badges--sm .store-badge-text small { font-size: 9px; }
+.store-badges-soon { margin-top: 10px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); }
+
+.store-qr { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; margin-top: 22px; }
+.store-qr figure { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.store-qr img { width: 112px; height: 112px; background: #fff; padding: 8px; border-radius: 8px; }
+.store-qr figcaption { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); }
+.store-qr-hint { flex-basis: 100%; font-size: 13px; color: var(--fg-3); }
+@media (max-width: 768px) { .store-qr { display: none; } }
+
+/* ── Halo orange en fond (*Ismail, 21/12/2026*) ──
+   « Les écrans sont trop ternes quand ils sont tout noirs ou tout blancs » : une grande tache
+   orange très diffuse, posée sous le contenu de la section, qui dérive lentement, comme sur Hudl.
+   Elle reste un fond de section : jamais une lueur derrière un téléphone ou un bloc. La position
+   se règle par section avec --glow-x et --glow-y. */
+.h-statement, .h-problem, .h-pillar, .h-how, .h-proof, .h-story, .h-pro, .h-faq-section, .pro-sec {
+  isolation: isolate;
+}
+.h-statement, .h-problem, .h-how, .h-proof, .h-story, .h-pro, .h-faq-section, .pro-sec { overflow: clip; }
+.h-statement::before, .h-problem::before, .h-pillar::before, .h-how::before, .h-proof::before,
+.h-story::before, .h-pro::before, .h-faq-section::before, .pro-sec::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  width: min(1100px, 130vw); aspect-ratio: 1; border-radius: 50%;
+  left: var(--glow-x, 60%); top: var(--glow-y, 10%);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) var(--glow-strength, 20%), transparent), transparent);
+  animation: glowDrift 22s ease-in-out infinite alternate;
+}
+.h-force-light::before { --glow-strength: 13%; }
+[data-theme="light"] :is(.h-statement, .h-problem, .h-pillar, .h-how, .h-story, .h-faq-section, .pro-sec)::before { --glow-strength: 12%; }
+.h-statement { --glow-x: 85%; --glow-y: 20%; }
+.h-problem { --glow-x: 10%; --glow-y: 70%; }
+.h-pillar { --glow-x: 80%; --glow-y: 50%; }
+.h-pillar:nth-child(even) { --glow-x: 20%; }
+.h-pillar:nth-child(even)::before { animation-direction: alternate-reverse; }
+.h-how { --glow-x: 50%; --glow-y: 100%; }
+.h-proof { --glow-x: 90%; --glow-y: 0%; }
+.h-story { --glow-x: 15%; --glow-y: 40%; }
+.h-pro { --glow-x: 85%; --glow-y: 60%; }
+.h-faq-section { --glow-x: 5%; --glow-y: 20%; }
+.pro-sec { --glow-x: 85%; --glow-y: 30%; }
+.pro-sec:nth-of-type(even) { --glow-x: 15%; --glow-y: 70%; }
+@keyframes glowDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-6%, 5%) scale(1.12); }
+  100% { transform: translate(5%, -4%) scale(0.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h-statement::before, .h-problem::before, .h-pillar::before, .h-how::before, .h-proof::before,
+  .h-story::before, .h-pro::before, .h-faq-section::before, .pro-sec::before { animation: none; }
+}

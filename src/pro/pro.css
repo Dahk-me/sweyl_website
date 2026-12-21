@@ -4,49 +4,60 @@
    « pro- » pour ne jamais croiser une classe de l'accueil (.hero y existe déjà). */
 
 .pro-page { background: var(--bg); color: var(--fg); }
-.pro-in { max-width: 1300px; margin: 0 auto; padding: 0 32px; }
+.pro-in { width: 100%; max-width: 1300px; margin: 0 auto; padding: 0 32px; }
 .pro-page section[id] { scroll-margin-top: 88px; }
 
 /* Marque */
 .pro-brand { display: flex; align-items: center; gap: 12px; }
 .pro-logo { height: 22px; width: auto; display: block; }
 
-/* Header fixe */
+/* Header fixe : transparent sur la photo du hero, un fond dès qu'on défile (comme sweyl.com). */
 .pro-header {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  background: var(--bg-glass); border-bottom: 1px solid var(--line);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50; color: #f5f4f1;
+  border-bottom: 1px solid transparent; transition: background 0.3s, border-color 0.3s, color 0.3s;
 }
-.pro-header-row { display: flex; align-items: center; gap: 16px; height: 72px; max-width: 1300px; margin: 0 auto; padding: 0 32px; }
+.pro-header.is-scrolled {
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  background: var(--bg-glass); border-bottom-color: var(--line); color: var(--fg);
+}
+.pro-header-row { display: flex; align-items: center; gap: 14px; height: 76px; max-width: 1440px; margin: 0 auto; padding: 0 28px; }
 .pro-header-sp { flex: 1; }
 .pro-header-row > a:first-child { display: flex; align-items: center; }
+.pro-header .sweyl-pro-mark, .pro-header .site-switch, .pro-header .lang-switch { color: inherit; }
+.pro-header .lang-switch { border-color: color-mix(in srgb, currentColor 30%, transparent); }
+.pro-logo--white, .pro-header:not(.is-scrolled) .pro-logo, .pro-force-dark .pro-logo { filter: brightness(0) invert(1); }
 .pro-theme {
-  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2);
-  color: var(--fg); padding: 10px 14px; font-size: 11px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  color: inherit; padding: 10px 14px; font-size: 11px; border-radius: 999px;
+}
+.pro-header-cta { padding: 12px 20px; }
+
+/* Sections qui gardent le sombre quel que soit le thème : le texte s'y pose sur une photo. */
+.pro-force-dark {
+  --bg: #0a0a0a; --bg-2: #111111; --bg-3: #161616;
+  --line: rgba(255,255,255,0.1); --line-2: rgba(255,255,255,0.18);
+  --fg: #f5f4f1; --fg-2: #d4d3ce; --fg-3: #9a9994; --fg-4: #6a6965;
+  color: var(--fg); background: var(--bg);
 }
 
 /* Hero */
 .pro-hero { position: relative; overflow: hidden; min-height: 100svh; display: flex; align-items: center; isolation: isolate; }
-.pro-hero-spot {
-  position: absolute; inset: -20% -10% auto; height: 120%; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 34% 40% at 72% 42%, var(--hero-spot-warm), transparent 70%),
-    radial-gradient(ellipse 70% 60% at 50% 0%, var(--hero-spot-light), transparent 70%);
-}
+.pro-hero-shade { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.74) 45%, rgba(10,10,10,0.7) 100%), linear-gradient(180deg, transparent 60%, #0a0a0a 100%); }
 .pro-hero-content { position: relative; z-index: 3; width: 100%; max-width: 1300px; margin: 0 auto; padding: 112px 32px 64px; }
 .pro-hero-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 36px; }
 .pro-hero-logo { width: 64px; }
 .pro-hero-wordmark { font-size: 18px; }
 .pro-hero-content .eyebrow { margin-bottom: 26px; }
-.pro-hero h1 { font-size: clamp(56px, 6.2vw, 100px); }
+.pro-hero h1 { font-size: clamp(52px, 5.4vw, 86px); line-height: 0.95; }
 .pro-accent { color: var(--primary); }
-.pro-hero-sub { margin-top: 24px; font-size: 18px; line-height: 1.5; color: var(--fg-2); max-width: 540px; }
+.pro-hero-sub { margin-top: 24px; font-size: 17px; line-height: 1.5; color: var(--fg-2); max-width: 540px; }
 .pro-hero-ctas { margin-top: 34px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .pro-hero-ctas .btn-primary { padding: 17px 30px; font-size: 15px; }
 .pro-devices { font: 500 10px 'JetBrains Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); }
 
 /* Le système joué */
-.pro-board { position: absolute; right: 3%; top: 50%; transform: translateY(-46%); width: 40%; max-width: 560px; z-index: 1; pointer-events: none; }
+.pro-board { position: absolute; right: 4%; top: 50%; transform: translateY(-44%); width: 38%; max-width: 560px; z-index: 2; pointer-events: none; }
 .pro-board svg { width: 100%; height: auto; display: block; }
 .pro-board-caption { margin-top: 10px; font: 500 10px 'JetBrains Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); }
 .pro-court { fill: none; stroke: color-mix(in srgb, var(--fg) 22%, transparent); stroke-width: 2; }
@@ -55,17 +66,17 @@
 .pro-screen { stroke: var(--fg); stroke-width: 3.2; stroke-linecap: round; }
 .pro-pass { fill: none; stroke: color-mix(in srgb, var(--primary) 70%, transparent); stroke-width: 2; stroke-dasharray: 7 7; }
 .pro-shot { fill: none; stroke: var(--primary); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
-.pro-ball { fill: var(--primary); filter: drop-shadow(0 0 6px rgba(255,102,0,0.75)); }
+.pro-ball { fill: var(--primary); }
 .pro-three { font: 600 18px 'JetBrains Mono', monospace; fill: var(--primary); }
 .pro-o { fill: var(--bg); stroke: var(--fg); stroke-width: 2.4; }
 .pro-o-label { font: 600 15px 'JetBrains Mono', monospace; fill: var(--fg); }
 .pro-x { stroke: var(--fg-3); stroke-width: 2.4; }
 
 /* Sections */
-.pro-sec { padding: 140px 0; border-top: 1px solid var(--line); }
+.pro-sec { position: relative; padding: 136px 0; border-top: 1px solid var(--line); }
 .pro-sh .eyebrow { margin-bottom: 20px; }
-.pro-sh h2 { font-size: clamp(44px, 5.2vw, 76px); }
-.pro-sh p { margin-top: 20px; font-size: 17px; line-height: 1.55; color: var(--fg-2); max-width: 560px; }
+.pro-sh h2 { font-size: clamp(40px, 3.7vw, 58px); line-height: 1.02; }
+.pro-sh p { margin-top: 20px; font-size: 16.5px; line-height: 1.55; color: var(--fg-2); max-width: 560px; }
 
 /* Trois appareils */
 .pro-trio .pro-sh { text-align: center; }
@@ -99,24 +110,46 @@
 .pro-zoom-inner img { width: 100%; height: auto; }
 .pro-zoom-close { font: 500 10px 'JetBrains Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); }
 
-/* Démo */
-.pro-lead { padding: 140px 0; background: var(--bg-2); border-top: 1px solid var(--line); }
-.pro-lead-grid { display: grid; grid-template-columns: 65fr 35fr; gap: 80px; align-items: start; }
+/* Démo, sur la photo d'un entre-deux */
+.pro-lead { position: relative; overflow: hidden; padding: 144px 0; border-top: 1px solid var(--line); }
+.pro-lead-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(10,10,10,0.85), rgba(10,10,10,0.72) 50%, rgba(10,10,10,0.92)); }
+.pro-lead-in { position: relative; z-index: 2; }
+.pro-lead-grid { display: grid; grid-template-columns: 60fr 40fr; gap: 80px; align-items: start; }
 .pro-lead-title { order: 2; position: sticky; top: 120px; }
 .pro-lead-title .eyebrow { margin-bottom: 20px; }
-.pro-lead h2 { font-size: clamp(48px, 5.6vw, 80px); }
+.pro-lead h2 { font-size: clamp(48px, 4.6vw, 76px); line-height: 0.96; }
 .pro-perks { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
 .pro-perk { display: flex; align-items: center; gap: 14px; font-size: 14px; }
 .pro-check { width: 24px; height: 24px; border: 1px solid var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); flex: none; }
+.pro-form { background: rgba(17,17,17,0.84); border: 1px solid var(--line-2); border-radius: 14px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+/* La salle vidéo, plein cadre */
+.pro-band { position: relative; overflow: hidden; min-height: 78vh; display: flex; align-items: flex-end; padding: 120px 0 96px; }
+.pro-band-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0.55) 50%, rgba(10,10,10,0.94) 100%); }
+.pro-band-in { position: relative; z-index: 2; width: 100%; }
+.pro-band .eyebrow { margin-bottom: 20px; }
+.pro-band-title { font-size: clamp(48px, 5.4vw, 88px); line-height: 0.96; color: var(--fg); }
 
 /* Pied */
-.pro-footer { border-top: 1px solid var(--line); padding: 56px 0 calc(36px + var(--sticky-cta-h)); }
+.pro-footer { border-top: 1px solid var(--line); padding: 72px 0 calc(36px + var(--sticky-cta-h)); overflow: hidden; }
 .pro-footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 44px; }
-.pro-footer p { font-size: 13px; color: var(--fg-3); line-height: 1.6; max-width: 300px; margin-top: 14px; }
+.pro-footer p { font-size: 14px; color: var(--fg-3); line-height: 1.6; max-width: 300px; margin-top: 14px; }
 .pro-footer h6 { font: 500 10px 'JetBrains Mono', monospace; letter-spacing: 0.18em; color: var(--fg-3); margin-bottom: 14px; }
-.pro-footer-grid a { display: block; font-size: 13px; color: var(--fg-2); margin-bottom: 8px; transition: color 0.2s; }
-.pro-footer-grid a:hover { color: var(--fg); }
+.pro-footer-grid a { display: block; font-size: 14px; color: var(--fg-2); margin-bottom: 10px; transition: color 0.2s; }
+.pro-footer-grid a:hover { color: var(--primary); }
+.pro-footer p.pro-footer-word {
+  max-width: none; margin: 40px 0 28px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: min(11vw, 170px);
+  line-height: 0.9; letter-spacing: 0.18em; margin-right: -0.18em; white-space: nowrap; text-align: center; user-select: none;
+  color: color-mix(in srgb, var(--fg) 14%, transparent);
+}
+.pro-footer-word span { color: color-mix(in srgb, var(--primary) 30%, transparent); }
 .pro-footer-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); font: 500 10px 'JetBrains Mono', monospace; letter-spacing: 0.12em; color: var(--fg-4); }
+
+/* Sur ordinateur, « Réserver une démo » vit dans le header : la barre du bas ne sert qu'au téléphone. */
+@media (min-width: 769px) {
+  .pro-page .sticky-cta { display: none; }
+  .pro-page { --sticky-cta-h: 0px; }
+}
 
 /* Tablette et petit desktop : le schéma recule derrière le titre. */
 @media (max-width: 1180px) {
@@ -126,7 +159,11 @@
 /* ── Mobile ── */
 @media (max-width: 768px) {
   .pro-in { padding: 0 20px; }
-  .pro-header-row { height: 56px; padding: 0 16px; gap: 10px; }
+  .pro-header-row { height: 60px; padding: 0 16px; gap: 10px; }
+  .pro-header .pro-header-cta { display: none; }
+  .pro-band { min-height: 70vh; padding: 88px 0 64px; }
+  .pro-band-title { font-size: clamp(38px, 10.6vw, 50px); }
+  .pro-footer p.pro-footer-word { font-size: 12vw; margin: 32px 0 20px; }
   .pro-theme-label { display: none; }
   /* Comme sur sweyl.com, le header mobile ne garde que le logo : la place va au bouton de passage. */
   .pro-header .pro-brand .sweyl-pro-mark { display: none; }
@@ -141,14 +178,14 @@
   .pro-hero-logo { width: 52px; }
   .pro-hero-wordmark { font-size: 15px; }
   .pro-hero-content .eyebrow { font-size: 11px; margin-bottom: 18px; }
-  .pro-hero h1 { font-size: clamp(46px, 13.2vw, 64px); }
+  .pro-hero h1 { font-size: clamp(40px, 11.6vw, 54px); }
   .pro-hero-sub { font-size: 15px; margin-top: 18px; }
   .pro-hero-ctas { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 26px; }
   .pro-hero-ctas .btn-primary { padding: 15px 24px; }
 
-  .pro-sec, .pro-lead { padding: 80px 0; }
+  .pro-sec, .pro-lead { padding: 104px 0; }
   .pro-sh .eyebrow { font-size: 11px; margin-bottom: 14px; }
-  .pro-sh h2 { font-size: clamp(36px, 10.4vw, 52px); }
+  .pro-sh h2 { font-size: clamp(30px, 8.6vw, 38px); }
   .pro-sh p { font-size: 15px; margin-top: 14px; }
   .pro-trio .pro-sh { text-align: left; }
   .pro-trio .pro-sh p { margin-left: 0; margin-right: 0; }
@@ -166,7 +203,7 @@
 
   .pro-lead-grid { grid-template-columns: 1fr; gap: 40px; }
   .pro-lead-title { order: 0; position: static; }
-  .pro-lead h2 { font-size: clamp(36px, 10vw, 56px); }
+  .pro-lead h2 { font-size: clamp(38px, 10.6vw, 50px); }
 
   .pro-footer { padding: 48px 0 calc(28px + var(--sticky-cta-h) + env(safe-area-inset-bottom)); }
   .pro-footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }

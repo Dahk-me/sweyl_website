@@ -9,7 +9,8 @@ import { useLeadSubmit } from '../../components/lead/useLeadSubmit'
 import { OFFER, PRO_LEVELS, PRO_ROLES } from '../../lib/leadOptions'
 import { currentLanguage } from '../../i18n'
 import { CONTACT_EMAIL, DEMO_ANCHOR, LEAD_PERKS } from '../copy'
-import Accent from '../../components/Accent'
+import Photo from '../../components/Photo'
+import RevealTitle from '../../components/RevealTitle'
 
 
 export default function ProLead() {
@@ -31,14 +32,14 @@ export default function ProLead() {
   }
 
   return (
-    <section className="pro-lead" id={DEMO_ANCHOR}>
-      <div className="pro-in">
+    <section className="pro-lead pro-force-dark" id={DEMO_ANCHOR}>
+      <Photo id="pro-lead" ns="pro" fill parallax className="pro-lead-photo" />
+      <div className="pro-lead-shade" aria-hidden="true" />
+      <div className="pro-in pro-lead-in">
         <div className="pro-lead-grid">
           <div className="pro-lead-title">
-            <div className="eyebrow">{t('lead.eyebrow')}</div>
-            <h2 className="display">
-              <Accent text={t('lead.title')} accentClass="pro-accent" />
-            </h2>
+            <div className="eyebrow" data-reveal>{t('lead.eyebrow')}</div>
+            <RevealTitle className="display" text={t('lead.title')} accentClass="pro-accent" />
           </div>
 
           <div>
@@ -51,7 +52,7 @@ export default function ProLead() {
               ))}
             </div>
 
-            <form onSubmit={handleSubmit} style={{ background: 'var(--bg-3)', border: '1px solid var(--line)', padding: mobile ? '24px 20px' : '40px', borderRadius: '4px' }}>
+            <form onSubmit={handleSubmit} className="pro-form" style={{ padding: mobile ? '24px 20px' : '40px' }}>
               {sent ? (
                 <div role="status" style={{ textAlign: 'center', padding: '40px 0' }}>
                   <div style={{ width: '64px', height: '64px', border: '1px solid var(--primary)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', color: 'var(--primary)' }}>

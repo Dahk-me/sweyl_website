@@ -5,10 +5,14 @@
   },
   "header": {
     "nav": {
-      "vision": "Vision",
-      "season": "Season 26/27",
-      "contact": "Contact"
-    }
+      "coach": "Coaches",
+      "player": "Players",
+      "family": "Families",
+      "club": "Clubs",
+      "app": "The app"
+    },
+    "menu": "Menu",
+    "close": "Close menu"
   },
   "cta": {
     "label": "Create my club",
@@ -16,40 +20,27 @@
     "microShort": "Free for coaches & presidents · Ready in 2 minutes",
     "app": "Open the app",
     "appMicro": "With your club's invitation",
-    "badge": "Season 2026/27 · Access open"
+    "badge": "Season 2026/27"
   },
   "hero": {
-    "title": "Still coaching\n*blind*?",
-    "sub": "The pros make decisions with data. You're still taking notes on scrap paper or in Excel.",
-    "subMore": "SWEYL turns your grassroots club into a machine that really gets better.",
-    "proof": "Already {{players}} players · {{coaches}} coaches",
-    "board": {
-      "live": "Live",
-      "quarter": "Q4",
-      "home": "Your team",
-      "visitors": "Visitors",
-      "sheet": "Box score live",
-      "pts": "Pts",
-      "reb": "Reb",
-      "ast": "Ast"
-    },
-    "events": {
-      "visitors": "Visitors",
-      "coach": "Coach",
-      "threePoints": "3 pts",
-      "twoPoints": "2 pts",
-      "onePoint": "1 pt",
-      "rebound": "Rebound",
-      "steal": "Steal",
-      "block": "Block",
-      "assist": "Assist",
-      "timeout": "Timeout"
+    "eyebrow": "Grassroots basketball · Season 2026/27",
+    "title": "Finally see\n*your whole game.*",
+    "sub": "Live stats, an automatic box score, every player's progress. Your club's whole season, in one app.",
+    "proof": "Already {{players}} players · {{coaches}} coaches"
+  },
+  "statement": {
+    "text": "From the bench to the stands, Sweyl follows every game, every player and every season. The coach decides on facts, the player sees their progress, and the whole club plays the same game.",
+    "stats": {
+      "players": "Players",
+      "coaches": "Coaches",
+      "clubs": "Partner clubs",
+      "games": "Games per week"
     }
   },
   "problem": {
     "eyebrow": "Every weekend, in every gym",
-    "title": "The real problem with *grassroots basketball*",
-    "intro": "You give everything every weekend. But you're still coaching mostly on instinct.",
+    "title": "The real problem with\n*grassroots basketball.*",
+    "intro": "You give everything every weekend. But you're still coaching on instinct.",
     "cards": {
       "instinct": {
         "title": "You coach on instinct",
@@ -67,36 +58,49 @@
     "transition": "And meanwhile,\n*the season moves on.*",
     "season": "{{percent}} of the {{season}} season already behind you"
   },
-  "vision": {
-    "eyebrow": "Coaches · Players · Families · Club leaders",
-    "title": "The whole club,\n*finally connected.*",
-    "intro": "The whole club, the whole season, in one app. Like the pros, but built for grassroots.",
-    "benefits": {
-      "coach": {
-        "label": "Coach",
-        "title": "The coach finally decides with data",
-        "text": "You decide on facts, before, during and after the game."
-      },
-      "players": {
-        "label": "Players",
-        "title": "Players see their progress",
-        "text": "Game after game, in real time. And it changes everything for their motivation."
-      },
-      "family": {
-        "label": "Parents & fans",
-        "title": "Families follow the game live",
-        "text": "Even from home. The score, the stats, the notifications."
-      },
-      "president": {
-        "label": "President",
-        "title": "The president sees the whole club",
-        "text": "Without chasing the coaches. Attendance, commitment, progress."
-      }
+  "pillars": {
+    "eyebrow": "Coaches · Players · Families · Club officials",
+    "title": "The whole club,\n*in the same app.*",
+    "sub": "Everyone sees what matters to them. Everyone sees the same game.",
+    "live": {
+      "eyebrow": "Live",
+      "title": "Every basket,\n*live.*",
+      "sub": "A player on the bench logs the game on their phone. The score and the stats go out live to the whole club.",
+      "detail": "The box score fills itself in. At the buzzer, it's all there.",
+      "link": "Create my club"
+    },
+    "coach": {
+      "eyebrow": "Coaches",
+      "title": "Decide on\n*facts.*",
+      "sub": "Prepare the game, read it as it happens, review every play after. The video syncs to the stats.",
+      "detail": "A review for every player, written or by voice. No more \"I've got the feeling that…\".",
+      "link": "Create my club"
+    },
+    "player": {
+      "eyebrow": "Players",
+      "title": "Your progress,\n*game after game.*",
+      "sub": "Your season card, your averages, your curve. You know where you stand, and what's left to work on.",
+      "detail": "One profile, from club to club: your story follows you.",
+      "link": "Open the app"
+    },
+    "family": {
+      "eyebrow": "Families",
+      "title": "The game, even\n*far from the stands.*",
+      "sub": "The live score, the weekend's result, the next game. One notification, and you're there.",
+      "detail": "The club's schedule, always up to date, in your pocket.",
+      "link": "Open the app"
+    },
+    "club": {
+      "eyebrow": "Presidents & club officials",
+      "title": "The whole club,\n*at a glance.*",
+      "sub": "Every team, practice attendance, game-day duties. Without chasing the coaches.",
+      "detail": "Rosters and FFBB schedule imported in one go. Your club is ready in 2 minutes.",
+      "link": "Create my club"
     }
   },
   "steps": {
     "eyebrow": "Getting started",
-    "title": "3 moves and your club *levels up.*",
+    "title": "Ready for the next game\n*in 3 moves.*",
     "label": "Move {{number}}",
     "items": {
       "activate": {
@@ -114,58 +118,9 @@
     },
     "closing": "Even a U15 can keep the stats.\n*That's the whole point.*"
   },
-  "forWho": {
-    "eyebrow": "Who it's for",
-    "title": "You *are…*",
-    "sub": "Coach, president, player or parent: everyone sees what matters to them.",
-    "roles": {
-      "coach": {
-        "label": "Coach",
-        "text": "Prepare your games, decide live, analyze after. No more \"I have a feeling that…\".",
-        "proofs": {
-          "video": "Video synced with the stats",
-          "sheet": "The box score fills itself in",
-          "feedback": "A review for every player"
-        }
-      },
-      "president": {
-        "label": "President",
-        "text": "Your club at a glance. Commitment, attendance, progress of every team.",
-        "proofs": {
-          "teams": "Every team on one screen",
-          "attendance": "Practice attendance",
-          "import": "Rosters and schedule imported in one go"
-        }
-      },
-      "player": {
-        "label": "Player",
-        "text": "Your profile, your stats, your progress. Your story follows you, even if you change clubs.",
-        "proofs": {
-          "season": "Your season page and averages",
-          "progress": "Your curve, game after game",
-          "career": "One profile, club after club"
-        }
-      },
-      "parent": {
-        "label": "Parent",
-        "text": "Live updates and notifications. You really follow the game, even far from the stands.",
-        "proofs": {
-          "live": "The game, live",
-          "weekend": "The weekend's result",
-          "next": "The next game"
-        }
-      }
-    }
-  },
   "proof": {
     "eyebrow": "Season 2026/27",
     "title": "They stopped coaching\n*blind.*",
-    "stats": {
-      "players": "Players",
-      "coaches": "Coaches",
-      "clubs": "Partner clubs",
-      "games": "Games per week"
-    },
     "quotes": {
       "amaury": {
         "role": "Coach, Départemental 1",
@@ -187,38 +142,24 @@
     "signed": "Already signed for the 26/27 season",
     "partners": "Backed by"
   },
-  "beforeAfter": {
-    "eyebrow": "The difference",
-    "title": "Before SWEYL.\n*With SWEYL.*",
-    "label": "Before and with SWEYL comparison",
-    "before": "Before",
-    "after": "With SWEYL",
-    "rows": {
-      "sheet": {
-        "before": "Scrap paper or Excel",
-        "after": "Live stats and automatic box score"
-      },
-      "memory": {
-        "before": "Stats forgotten after the game",
-        "after": "Full history for every player"
-      },
-      "feeling": {
-        "before": "Decisions on gut feeling",
-        "after": "Decisions based on facts"
-      },
-      "feedback": {
-        "before": "Players with no feedback",
-        "after": "Players who see their progress"
-      },
-      "president": {
-        "before": "President in the dark",
-        "after": "A fully transparent club"
-      },
-      "transfer": {
-        "before": "History lost when changing clubs",
-        "after": "Stats follow the player everywhere"
-      }
-    }
+  "app": {
+    "eyebrow": "iPhone · Android · Computer",
+    "title": "Sweyl,\n*in your pocket.*",
+    "sub": "Coming soon to the App Store and Google Play. Until then, Sweyl installs from your browser, just like an app.",
+    "open": "Open Sweyl in your browser"
+  },
+  "pro": {
+    "eyebrow": "Sweyl Pro · From PN to N1",
+    "title": "Is your team\n*aiming higher?*",
+    "sub": "Opponent scouting, stats for both teams, video synced to every play. The tool for staffs who prepare every game.",
+    "link": "Discover Sweyl Pro",
+    "alt": "Game preparation in Sweyl Pro, on a tablet: game plan, plays and matchups"
+  },
+  "story": {
+    "eyebrow": "Made in Reims",
+    "title": "Made by clubs,\n*for clubs.*",
+    "p1": "Sweyl was born courtside, with coaches who were still writing stats on the corner of a sheet.",
+    "p2": "Every screen gets tested in real games, on weekends, with the clubs that use it. They're the ones who decide what comes next."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -283,7 +224,8 @@
     "error": "Something went wrong. Try again or email us directly at {{email}}",
     "micro": "No commitment · We're with you from A to Z · Reply within 24h",
     "okTitle": "Got it.",
-    "okText": "We'll call you within 24h to show you SWEYL on your club."
+    "okText": "We'll call you within 24h to show you SWEYL on your club.",
+    "eyebrow": "Season 2026/27"
   },
   "exit": {
     "title": "Leaving *already*?",
@@ -293,31 +235,44 @@
   },
   "shots": {
     "live": "Following a live game in the Sweyl app",
-    "saisie": "Logging stats during a game in Sweyl",
     "coach": "Video analysis: the play reviewed and linked to the player",
-    "coach2": "Coach home: the team's week",
-    "joueur": "A player's game page and highlights",
     "joueur2": "A player's season profile and progress",
-    "familles": "Club game and event calendar",
     "familles2": "Family home: weekend result and next game",
-    "club": "Practice attendance, team by team",
     "club2": "Club view: every team of the season"
+  },
+  "photos": {
+    "home-hero": "A whole club celebrates a win on the court",
+    "home-collage-1": "A young player goes up for a contested layup",
+    "home-collage-2": "A player goes up for a dunk in warm-ups",
+    "home-collage-3": "A coach talks to two players on the bench",
+    "home-collage-4": "A player dribbles between her legs during a game",
+    "home-problem": "A coach shows the clipboard to the players",
+    "home-live": "During the half-time huddle, the game's stats on a phone",
+    "home-coach": "The coaches talk to the bench during a time-out",
+    "home-player": "A player drives against her defender",
+    "home-family": "A fan films the club's cheerleaders",
+    "home-club": "The staff talks to young players on the bench",
+    "home-story": "Two club players, arm in arm",
+    "home-final": "The whole club together on the court after the game"
   },
   "footer": {
     "tagline": "The first tool truly built for grassroots basketball.",
     "columns": {
-      "product": "Product",
+      "product": "Sweyl",
       "contact": "Contact",
-      "follow": "Follow"
+      "follow": "Follow",
+      "app": "The app"
     },
     "links": {
-      "vision": "Vision",
-      "forWho": "Who it's for",
-      "season": "Season 26/27",
+      "coach": "Coaches",
+      "player": "Players",
+      "family": "Families",
+      "club": "Clubs",
       "faq": "FAQ",
       "signup": "Create my club",
       "app": "Open the app",
-      "demo": "Request a demo"
+      "demo": "Request a demo",
+      "pro": "Sweyl Pro"
     },
     "signature": "Made by clubs, for clubs"
   }

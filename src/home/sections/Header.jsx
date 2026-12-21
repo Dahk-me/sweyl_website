@@ -1,61 +1,109 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '../../contexts/theme'
-import { IconSun, IconMoon, IconUser } from '../../components/Icons'
-import { useMobile } from '../../hooks/useMobile'
+import { IconSun, IconMoon, IconUser, IconArrow, IconX } from '../../components/Icons'
 import logoSvg from '/assets/LogoSweyl.svg'
 import LanguageSwitch from '../../components/LanguageSwitch'
 import SiteSwitch from '../../components/SiteSwitch'
-import { appUrl, proUrl } from '../../lib/siteUrls'
+import { appUrl, clubSignupUrl, proUrl } from '../../lib/siteUrls'
 import { ANCHORS, NAV } from '../copy'
+import { ANALYTICS_ATTR } from '../../lib/analytics'
+
+/**
+ * Le header, collé en haut tout au long de la page (refonte du 17/12/2026). Transparent sur la
+ * photo du hero, il prend un fond dès qu'on défile. Sur ordinateur, il porte le menu par profil et
+ * « Créer mon club » : le bouton reste à portée de main sans barre du bas. Sur téléphone, le logo,
+ * le passage vers le Pro et un menu plein écran ; « Créer mon club » vit dans la barre du bas.
+ */
+const MenuIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <path d="M4 8h16M4 16h16" />
+  </svg>
+)
 
 export default function Header() {
   const { theme, toggleTheme } = useTheme()
-  const mobile = useMobile()
   const { t } = useTranslation(['home', 'common'])
   const [scrolled, setScrolled] = React.useState(false)
+  const [open, setOpen] = React.useState(false)
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  React.useEffect(() => {
+    document.documentElement.classList.toggle('h-menu-lock', open)
+    if (!open) return undefined
+    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const themeLabel = t(theme === 'dark' ? 'common:theme.light' : 'common:theme.dark')
+
   return (
-    <header className={`h-header${scrolled ? ' is-scrolled' : ''}`}>
+    <header className={`h-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
       <div className="h-header-bar">
-        {/* Le logo reste toujours visible, hero compris (arbitrage d'Ismail du 19/10/2026). */}
-        <a href={`#${ANCHORS.top}`} className="h-header-brand" aria-label="SWEYL">
-          <img src={logoSvg} alt="" style={{ filter: theme === 'dark' ? 'brightness(0) invert(1)' : 'none' }} />
-          {!mobile && <span>SWEYL</span>}
+        <a href={`#${ANCHORS.top}`} className="h-header-brand" aria-label="SWEYL" onClick={() => setOpen(false)}>
+          <img src={logoSvg} alt="" />
+          <span>SWEYL</span>
         </a>
 
-        {!mobile && (
-          <nav className="h-header-nav">
-            {NAV.map(item => <a key={item.id} href={`#${item.anchor}`}>{t(`header.nav.${item.id}`)}</a>)}
-          </nav>
-        )}
+        <nav className="h-header-nav" aria-label="Sweyl">
+          {NAV.map(item => <a key={item.id} href={`#${item.anchor}`}>{t(`header.nav.${item.id}`)}</a>)}
+        </nav>
 
         <div className="h-header-actions">
-          {/* Pour qui a déjà un compte : un lien discret, le bouton principal reste « Créer mon club ». */}
-          <a href={appUrl()} className="h-header-app" aria-label={t('cta.app')}>
+          <a href={appUrl()} className="h-header-app" data-attr={ANALYTICS_ATTR.app}>
             <IconUser size={15} />
-            {!mobile && <span>{t('cta.app')}</span>}
+            <span>{t('cta.app')}</span>
           </a>
-          <LanguageSwitch compact={mobile} />
+          <LanguageSwitch compact />
+          <button type="button" onClick={toggleTheme} className="h-header-theme" aria-label={themeLabel}>
+            {theme === 'dark' ? <IconSun size={15} /> : <IconMoon size={15} />}
+          </button>
+          <SiteSwitch href={proUrl()} suffix="PRO" label="Sweyl Pro" />
+          <a href={clubSignupUrl()} className="btn-primary h-header-cta" data-attr={ANALYTICS_ATTR.signupHeader}>
+            {t('cta.label')}
+            <IconArrow size={14} stroke={2} />
+          </a>
           <button
             type="button"
-            onClick={toggleTheme}
-            className="h-header-theme"
-            aria-label={t(theme === 'dark' ? 'common:theme.light' : 'common:theme.dark')}
+            className="h-header-burger"
+            aria-expanded={open}
+            aria-controls="h-menu"
+            aria-label={open ? t('header.close') : t('header.menu')}
+            onClick={() => setOpen(o => !o)}
           >
-            {theme === 'dark' ? <IconSun size={14} /> : <IconMoon size={14} />}
-            {!mobile && <span>{t(theme === 'dark' ? 'common:theme.light' : 'common:theme.dark')}</span>}
+            {open ? <IconX size={20} stroke={1.8} /> : <MenuIcon />}
           </button>
-          {/* L'offre Pro, toujours visible et tout à droite, symétrique du « SWEYL CLUB » du Pro.
-              Le bouton « Rejoindre » est parti dans la barre du bas (Ismail, 24/10/2026). */}
-          <SiteSwitch href={proUrl()} suffix="PRO" label="Sweyl Pro" />
+        </div>
+      </div>
+
+      <div id="h-menu" className="h-menu" hidden={!open}>
+        <nav className="h-menu-nav" aria-label="Sweyl">
+          {NAV.map(item => (
+            <a key={item.id} href={`#${item.anchor}`} className="display" onClick={() => setOpen(false)}>
+              {t(`header.nav.${item.id}`)}
+            </a>
+          ))}
+        </nav>
+        <div className="h-menu-foot">
+          <a href={clubSignupUrl()} className="btn-primary">
+            {t('cta.label')}
+            <IconArrow size={14} stroke={2} />
+          </a>
+          <a href={appUrl()} className="btn-ghost"><IconUser size={15} />{t('cta.app')}</a>
+          <div className="h-menu-prefs">
+            <LanguageSwitch />
+            <button type="button" onClick={toggleTheme} className="h-header-theme h-header-theme--label">
+              {theme === 'dark' ? <IconSun size={15} /> : <IconMoon size={15} />}
+              <span>{themeLabel}</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>

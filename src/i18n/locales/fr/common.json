@@ -23,5 +23,12 @@
     "text": "Cette page n'existe pas. Pas grave. Le match continue.",
     "back": "Retour à l'accueil"
   },
-  "madeIn": "CONÇU À REIMS"
+  "madeIn": "CONÇU À REIMS",
+  "stores": {
+    "soon": "Bientôt disponible",
+    "appStoreTop": "Télécharger dans",
+    "googlePlayTop": "Disponible sur",
+    "qrAlt": "QR code pour installer Sweyl depuis {{store}}",
+    "qrHint": "Scanne avec ton téléphone pour installer Sweyl."
+  }
 }

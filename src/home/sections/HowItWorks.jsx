@@ -17,9 +17,9 @@ export default function HowItWorks() {
       <div className="h-wrap">
         <SectionHead eyebrow={t('steps.eyebrow')} title={t('steps.title')} />
 
-        <ol className="h-steps">
+        <ol className="h-steps" data-reveal>
           {STEPS.map((id, i) => (
-            <li key={id} className="h-step" data-reveal style={{ transitionDelay: `${i * 120}ms` }}>
+            <li key={id} className="h-step" style={{ '--i': i }}>
               <span className="h-step-node" aria-hidden="true" />
               <p className="h-step-label mono">{t('steps.label', { number: i + 1 })}</p>
               <h3>{t(`steps.items.${id}.title`)}</h3>
