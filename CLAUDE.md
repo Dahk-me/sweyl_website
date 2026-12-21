@@ -106,7 +106,7 @@ est-ce la section par défaut de n'importe quelle page de lancement ?*
 
 Refondu le 17/12/2026 sur la demande d'Ismail (« ça fait trop site généré par IA, sans images, pas
 humain ») et sur le modèle des grands sites du sport (Hudl) : **des photos de salle pour que chacun se
-reconnaisse**, de vraies captures, de très grands titres, des sections qui alternent sombre et clair.
+reconnaisse**, de vraies captures, des titres en capitales, de l'espace, des sections qui alternent sombre et clair.
 Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`, **structure**
 (sections, listes, chiffres, photos, captures, ancres) dans `src/home/copy.js`, styles dans
 `src/home/home.css` (préfixe `.h-`, mobile d'abord, jamais chargé par le Pro).
@@ -153,8 +153,9 @@ Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
 
 - **Photos** : chaque emplacement est déclaré dans `src/lib/photos.js` (format, largeur, consigne)
   et rendu par `src/components/Photo.jsx`. Tant que le fichier n'est pas posé (`ready: false`),
-  l'emplacement affiche son identifiant et sa consigne, **sauf en production** où il ne garde que le
-  dessin du terrain (*Ismail, 19/12/2026* : on publie sans attendre les photos manquantes). Chaque
+  **rien ne s'affiche**, et la bande de la salle vidéo du Pro (`FilmBand`) disparaît entière
+  (*Ismail, 21/12/2026* : le site se déploie propre, sans emplacement vide ; la consigne de la
+  photo attendue vit dans `photos.js` et `docs/PHOTOS.md`). Chaque
   ligne porte en commentaire les dimensions du fichier et sa source, et la tête du fichier la
   méthode de conversion en WebP (`cwebp`). La liste lisible : `docs/PHOTOS.md`. Vraies photos de salle ;
   mineurs reconnaissables avec l'accord écrit des parents ; jamais de visage généré par IA à côté
@@ -164,9 +165,16 @@ Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
   `--photo-radius` (`--photo-radius-sm` pour les petites tuiles du collage), défini une fois dans
   `src/styles/shared.css` ; les photos plein cadre n'en ont pas. Une capture iPhone se pose
   **détourée**, jamais dans un rectangle de fond. Sur téléphone, la photo d'un temps fort prend les
-  quatre cinquièmes de la largeur et l'iPhone le cinquième restant, quitte à déborder de l'écran ;
+  quatre cinquièmes de la largeur et l'iPhone le cinquième restant, à quelques pixels du bord de
+  l'écran (jamais collé ni coupé, *Ismail, 21/12/2026*) ;
   son côté se choisit photo par photo (`phoneSide` de `PILLARS`, `src/home/copy.js`) pour ne pas
   couvrir la scène.
+- **Tailles et rythme** (*Ismail, 21/12/2026*, « les polices sont bien trop grosses, chaque section
+  n'est pas vraiment séparée de l'autre », sur le modèle de Hudl) : des titres de section autour de
+  36 px sur téléphone et 48 à 58 px sur ordinateur, le hero et les grands appels jusqu'à 88 px, un
+  texte courant de 15 à 18 px. **Chaque section et chaque temps fort tient au moins un écran**
+  (`min-height: 100svh`), contenu centré dans la hauteur, un filet fin en tête : c'est l'espace qui
+  sépare et hiérarchise, pas la taille des lettres. Vaut pour les deux sites.
 - **Stores** : les badges App Store et Google Play (`src/components/StoreBadges.jsx`) lisent leurs
   liens dans `src/lib/stores.js`. Lien `null` = badge atténué et « Bientôt disponible » ; le jour de
   la sortie, coller les deux liens suffit. Un QR code (`qr`) ne s'affiche que s'il est renseigné, et

@@ -9,26 +9,10 @@
 .photo { position: relative; overflow: hidden; background: var(--bg-3); }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo--fill { position: absolute; inset: 0; }
-.photo--fill.photo--slot { position: absolute; }
-.photo--slot {
-  display: flex; align-items: flex-end;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--fg) 9%, var(--bg)) 0%, var(--bg-2) 100%);
-  color: color-mix(in srgb, var(--fg) 16%, transparent);
-  container-type: inline-size;
-}
-.photo-slot-court { position: absolute; inset: 0; width: 100%; height: 100%; }
-.photo-slot-label { position: relative; padding: 18px 20px; max-width: 520px; color: var(--fg-3); }
-.photo-slot-label .mono {
-  display: inline-block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--primary); border: 1px dashed color-mix(in srgb, var(--primary) 60%, transparent);
-  padding: 4px 8px; border-radius: 3px; margin-bottom: 8px;
-}
-.photo-slot-label p { font-size: 12px; line-height: 1.45; }
-@container (max-width: 260px) { .photo-slot-label p { display: none; } }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .photo--parallax img, .photo--parallax .photo-slot-court {
+    .photo--parallax img {
       animation: photoDrift linear both; animation-timeline: view();
     }
   }

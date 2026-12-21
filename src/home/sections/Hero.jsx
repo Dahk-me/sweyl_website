@@ -16,7 +16,7 @@ import { ANCHORS, COLLAGE, formatStat, statById } from '../copy'
  */
 const Tile = ({ tile }) => (
   tile.photo
-    ? <Photo id={tile.photo} className="h-collage-tile" showBrief={false} />
+    ? <Photo id={tile.photo} className="h-collage-tile" />
     : <div className="h-collage-tile h-collage-tile--shot"><Phone shot={tile.shot} theme="dark" /></div>
 )
 

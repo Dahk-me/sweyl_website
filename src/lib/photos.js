@@ -3,8 +3,8 @@
  * 17/12/2026, *Ismail* : « humaniser le site pour que les gens puissent se projeter »).
  *
  * Chaque emplacement a un identifiant, un format, une taille de fichier et une consigne. Tant que
- * `ready` vaut `false`, `Photo.jsx` affiche un emplacement réservé (avec la consigne hors
- * production). Le texte alternatif vit dans les fichiers de langue (`photos.<id>` de l'espace
+ * `ready` vaut `false`, `Photo.jsx` n'affiche rien (et la bande de la salle vidéo du Pro disparaît
+ * entière) : le site se publie sans emplacement vide. Le texte alternatif vit dans les fichiers de langue (`photos.<id>` de l'espace
  * `home` ou `pro`, trois langues) : il décrit la photo posée, il change avec elle.
  * La liste lisible : `docs/PHOTOS.md`.
  *

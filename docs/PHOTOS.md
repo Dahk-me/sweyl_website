@@ -9,7 +9,7 @@
 3. Dans `src/lib/photos.js`, passer `ready: false` à `ready: true` sur sa ligne.
 4. Vérifier le texte alternatif dans `photos.<identifiant>` des fichiers de langue (`home.json` ou `pro.json`, trois langues) : il doit décrire la photo réelle.
 
-Tant qu’une photo manque, son emplacement affiche l’identifiant et la consigne ci-dessous : rien ne casse, mais en production, un emplacement vide n’affiche que le dessin du terrain, sans consigne.
+Tant qu’une photo manque, son emplacement n’affiche rien (la bande de la salle vidéo du Pro disparaît entière) : le site se publie propre. Poser le fichier et passer `ready: true` suffit à la faire apparaître.
 
 ## Règles
 
