@@ -86,7 +86,8 @@ html.h-menu-lock { overflow: hidden; }
 .h-menu-foot { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
 .h-menu-foot .btn-primary, .h-menu-foot .btn-ghost { justify-content: center; padding: 16px; font-size: 15px; }
 .h-menu-prefs { display: flex; gap: 10px; margin-top: 8px; }
-.h-menu-prefs .h-header-theme { display: inline-flex; color: var(--fg); }
+/* The header hides its own language and theme buttons on mobile; the menu shows its copies. */
+.h-menu-prefs .h-header-theme, .h-menu-prefs .lang-switch { display: inline-flex; color: var(--fg); }
 @keyframes menuIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* ── Hero ── */
