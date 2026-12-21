@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PHOTOS, PHOTO_RATIO, photoSrc } from '../lib/photos'
 
@@ -18,11 +18,18 @@ export default function Photo({ id, ns = 'home', fill = false, parallax = false,
 
   // Un emplacement sans photo posée ne rend rien : le site se publie propre, la consigne de la
   // photo attendue vit dans lib/photos.js et docs/PHOTOS.md.
+  // Fondu à la fin du chargement ; une image déjà en cache est complète dès son montage.
+  const [loaded, setLoaded] = useState(false)
+  const watch = img => { if (img?.complete && img.naturalWidth) setLoaded(true) }
+
   if (!photo.ready) return null
 
   return (
     <div className={classes} style={style}>
       <img
+        ref={watch}
+        className={loaded ? 'is-loaded' : undefined}
+        onLoad={() => setLoaded(true)}
         src={photoSrc(id)}
         alt={t(`photos.${id}`)}
         loading={priority ? 'eager' : 'lazy'}

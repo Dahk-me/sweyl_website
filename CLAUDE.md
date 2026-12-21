@@ -171,7 +171,8 @@ Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
   quatre cinquièmes de la largeur et l'iPhone le cinquième restant, à quelques pixels du bord de
   l'écran (jamais collé ni coupé, *Ismail, 21/12/2026*) ;
   son côté se choisit photo par photo (`phoneSide` de `PILLARS`, `src/home/copy.js`) pour ne pas
-  couvrir la scène, et **vaut aussi sur ordinateur** : seul le côté de la photo y alterne.
+  couvrir la scène, et **vaut aussi sur ordinateur** : seul le côté de la photo y alterne. Sur
+  téléphone, la photo se place **entre le titre et le texte** (*Ismail, 21/12/2026*).
 - **Tailles et rythme** (*Ismail, 21/12/2026*, « les polices sont bien trop grosses, chaque section
   n'est pas vraiment séparée de l'autre », sur le modèle de Hudl) : des titres de section autour de
   36 px sur téléphone et 48 à 58 px sur ordinateur, le hero et les grands appels jusqu'à 88 px, un
@@ -183,9 +184,11 @@ Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
   la sortie, coller les deux liens suffit. Un QR code (`qr`) ne s'affiche que s'il est renseigné, et
   jamais sur téléphone. Les noms des stores ne se traduisent pas.
 - **Mouvement** : `useReveal` pose la classe `in` à l'entrée à l'écran. `data-reveal` seul monte en
-  fondu, `data-reveal="clip"` découvre une image par un cache qui se retire (**jamais par
+  fondu, `data-reveal="clip"` découvre une image en fondu pendant qu'elle se resserre (**jamais par
   `clip-path`** : Chrome le compte dans l'IntersectionObserver, qui ne voit alors jamais l'élément
-  entrer), `RevealTitle` fait monter un grand titre ligne à ligne (son masque déborde vers le haut
+  entrer ; **jamais par un cache peint** non plus, qui montrait un cadre noir sur le halo, *Ismail,
+  21/12/2026*). Une photo n'a pas de fond d'attente : elle apparaît en fondu une fois chargée.
+  `RevealTitle` fait monter un grand titre ligne à ligne (son masque déborde vers le haut
   pour ne pas couper les accents des capitales). Les photos marquées `parallax` glissent au
   défilement en CSS seul (`animation-timeline: view()`). Tout se fige en mouvement réduit.
 - **Mesure d'audience** : PostHog (UE), dans un **projet distinct de celui de l'application**,

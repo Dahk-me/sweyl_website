@@ -178,6 +178,18 @@ html.h-menu-lock { overflow: hidden; }
   .h-pillar--phone-right .h-pillar-phone { right: -2%; left: auto; width: 34%; }
 }
 .h-pillar-copy { max-width: 560px; }
+/* Sur téléphone, la photo se glisse entre le titre et le texte (*Ismail, 21/12/2026*) : le bloc de
+   texte s'efface (display: contents) et chaque morceau prend sa place dans la colonne. */
+@media (max-width: 768px) {
+  .h-pillar { gap: 0; }
+  .h-pillar-copy { display: contents; }
+  .h-pillar-copy .eyebrow { order: 1; }
+  .h-pillar-title { order: 2; }
+  .h-pillar-media { order: 3; margin: 30px 0 22px; }
+  .h-pillar-sub { order: 4; margin-top: 0; }
+  .h-pillar-detail { order: 5; }
+  .h-pillar-copy .h-link { order: 6; justify-self: start; }
+}
 .h-pillar-copy .eyebrow { font-size: 11px; margin-bottom: 18px; }
 .h-pillar-title { font-size: clamp(30px, 8.6vw, 36px); line-height: 1.04; color: var(--fg); }
 .h-pillar-sub { margin-top: 20px; font-size: 16px; line-height: 1.6; color: var(--fg); }
