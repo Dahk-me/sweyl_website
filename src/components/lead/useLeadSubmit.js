@@ -1,6 +1,6 @@
 import React from 'react'
 import { HONEYPOT_FIELD } from '../../lib/leadOptions'
-import { ANALYTICS_EVENT, track } from '../../lib/analytics'
+import { ANALYTICS_EVENT, track } from '../../lib/usage'
 
 export const SUBMIT_LEAD_URL = '/api/submit-lead'
 

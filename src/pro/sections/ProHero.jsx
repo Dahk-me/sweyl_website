@@ -5,7 +5,7 @@ import Photo from '../../components/Photo'
 import RevealTitle from '../../components/RevealTitle'
 import { DEMO_ANCHOR } from '../copy'
 import TacticBoard from './TacticBoard'
-import { ANALYTICS_ATTR } from '../../lib/analytics'
+import { ANALYTICS_ATTR } from '../../lib/usage'
 
 /**
  * Un seul écran à l'arrivée : la photo d'un banc en plein match, la marque animée, l'accroche, la

@@ -1,6 +1,6 @@
 # Brancher la mesure d'audience du site (PostHog)
 
-> Écrit le 17/12/2026. Le code est prêt sur `feat/refonte-site` (`src/lib/analytics.js`) : il ne
+> Écrit le 17/12/2026. Le code est prêt sur `feat/refonte-site` (`src/lib/usage.js`) : il ne
 > mesure rien tant que la clé n'est pas posée. Le site a son **propre projet**, distinct de celui de
 > l'application (« Sweyl », id 399028), pour ne mélanger ni les visiteurs ni les tableaux de bord.
 > Claude n'a pas pu créer le projet : le jeton connecté à son outil PostHog n'a accès qu'au projet de

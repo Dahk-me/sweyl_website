@@ -7,7 +7,7 @@ import LanguageSwitch from '../../components/LanguageSwitch'
 import SiteSwitch from '../../components/SiteSwitch'
 import { appUrl, clubSignupUrl, proUrl } from '../../lib/siteUrls'
 import { ANCHORS, NAV } from '../copy'
-import { ANALYTICS_ATTR } from '../../lib/analytics'
+import { ANALYTICS_ATTR } from '../../lib/usage'
 
 /**
  * Le header, collé en haut tout au long de la page (refonte du 17/12/2026). Transparent sur la

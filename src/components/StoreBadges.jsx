@@ -1,7 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { STORE, STORES, storeIsLive } from '../lib/stores'
-import { ANALYTICS_ATTR } from '../lib/analytics'
+import { ANALYTICS_ATTR } from '../lib/usage'
 
 /**
  * Les badges App Store et Google Play, partagés par sweyl.com et pro.sweyl.com. Un store sans lien
