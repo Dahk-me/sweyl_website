@@ -145,7 +145,8 @@ Il vit dans `src/home/` : **textes** dans `src/i18n/locales/<langue>/home.json`,
   thème, « SWEYL PRO » et **« Créer mon club »**. ⚠️ Ce bouton dans le header **renverse la règle du
   24/10/2026** (« le header n'a pas de bouton d'appel à l'action ») : la refonte du 17/12/2026 suit
   les sites du sport, où le bouton reste à portée de main ; *à confirmer par Ismail*. Sur téléphone
-  et tablette étroite, le logo, « SWEYL PRO » et un menu plein écran ; « Créer mon club » vit alors
+  et tablette étroite, le logo, « SWEYL PRO » et un menu déroulant
+  (sa hauteur, 75 % de l'écran au plus, fermé par un toucher en dehors, *Ismail, 21/12/2026*) ; « Créer mon club » vit alors
   dans la barre du bas (`StickyCta`), qui ne s'affiche plus que sous 769 px.
 - **Invitation de sortie sur ordinateur** (`ExitIntent`), une fois par session, jamais avant huit
   secondes de lecture ni quand le formulaire est à l'écran ; elle mène à l'inscription.
