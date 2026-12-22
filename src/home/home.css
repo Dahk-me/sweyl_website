@@ -402,6 +402,10 @@ html.h-menu-lock { overflow: hidden; }
 
   .h-pillar-list { gap: 160px; }
   .h-pillar { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; gap: 96px; }
+  /* La photo garde la colonne large quand elle passe à droite : sans ce renversement, l'ordre 2
+     la posait dans la colonne étroite et les temps forts inversés paraissaient plus petits
+     (*Ismail, 22/12/2026*). */
+  .h-pillar--flip { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
   .h-pillar--flip .h-pillar-media { order: 2; }
   .h-pillar-media { padding-bottom: 10%; }
   /* L'iPhone garde sur ordinateur le côté choisi pour le téléphone (phoneSide), seul le côté de la
