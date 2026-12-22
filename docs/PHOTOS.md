@@ -62,7 +62,7 @@ Tant qu’une photo manque, son emplacement n’affiche rien (la bande de la sal
 
 ### `home-player` (posée)
 
-- **Fichier** : 1600 × 1067 (3:2). Source : « Cross en match d'une joueuse », recadrée sur l'action.
+- **Fichier** : 1600 × 1067 (3:2). Source : « 3J0A8008 », recadrée sur l'action (joueur en dribble face au n°13).
 - **Ce qu’elle doit montrer** : Un joueur ou une joueuse en action, ballon en main, en paysage.
 
 ### `home-family` (posée)
